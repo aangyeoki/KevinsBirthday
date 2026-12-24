@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A birthday match for Kevin, from Angie.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#081833">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2375AADB'/%3E%3Crect x='21' width='22' height='64' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23F6B40E'/%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Happy Birthday, Champ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Bowlby+One&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: a full-screen floodlit stadium for the ticket and the penalty, then a scrolling match-day programme that alternates jersey stripes, celeste and night navy */
+:root{
+  --celeste:#75AADB;
+  --celeste-soft:#D6E8F8;
+  --celeste-deep:#2F6FB3;
+  --sol:#F6B40E;
+  --sol-deep:#A87300;
+  --night:#081833;
+  --night-2:#11295A;
+  --paper:#F7FAFE;
+  --ink:#0D1E3E;
+  --ink-soft:#4B5E82;
+  --heart:#FF6F8E;
+  --f-display:"Bowlby One","Arial Black",Impact,sans-serif;
+  --f-body:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --f-hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --stripes:repeating-linear-gradient(90deg,var(--celeste-soft) 0 56px,var(--paper) 56px 112px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--night);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:8px}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:400;line-height:1.02;text-wrap:balance;letter-spacing:.005em}
+p{margin:0}
+.wrap{width:min(100% - 32px,1080px);margin-inline:auto}
+
+/* ---------- shared buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:1.05rem;line-height:1;background:var(--night);color:var(--paper);box-shadow:0 6px 0 rgba(8,24,51,.28);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(8,24,51,.28)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.gold{background:var(--sol);color:var(--ink);box-shadow:0 6px 0 var(--sol-deep)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+
+/* ---------- screens ---------- */
+.screen{position:fixed;inset:0;z-index:10;overflow:hidden;background:var(--night);transition:opacity .6s ease,transform .6s ease}
+.screen.leaving{opacity:0;pointer-events:none}
+
+/* ---------- 1. ticket ---------- */
+#intro{z-index:12;display:grid;place-items:center;align-content:center;gap:22px;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));
+  background:
+    radial-gradient(70% 45% at 6% -6%,rgba(255,244,214,.36),transparent 62%),
+    radial-gradient(70% 45% at 94% -6%,rgba(255,244,214,.36),transparent 62%),
+    radial-gradient(100% 55% at 50% 118%,#1f7a3e 0%,transparent 62%),
+    linear-gradient(#0B1D42,#050C1F)}
+#intro.leaving{transform:scale(1.06)}
+.intro-kicker{font:800 .78rem/1.3 var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--celeste-soft);text-align:center}
+.ticket{width:min(100%,430px);transform:rotate(-2.5deg);filter:drop-shadow(0 26px 40px rgba(0,0,0,.5));animation:ticketIn .9s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes ticketIn{from{transform:translateY(50px) rotate(-9deg);opacity:0}}
+.ticket-main{background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;padding-bottom:20px;overflow:hidden;
+  -webkit-mask:radial-gradient(circle at 0 100%,#0000 13px,#000 13.5px) left/50.5% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 13px,#000 13.5px) right/50.5% 100% no-repeat;
+  mask:radial-gradient(circle at 0 100%,#0000 13px,#000 13.5px) left/50.5% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 13px,#000 13.5px) right/50.5% 100% no-repeat}
+.t-band{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--night);color:var(--celeste-soft);font:800 .7rem/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase}
+.t-band b{color:var(--sol);font-weight:800}
+.t-stripes{height:14px;background:repeating-linear-gradient(90deg,var(--celeste) 0 22px,#fff 22px 44px)}
+.t-match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:20px 18px 6px;text-align:center}
+.t-team b{display:block;margin-top:9px;font-family:var(--f-display);font-weight:400;font-size:1.2rem;line-height:1.05;color:var(--ink)}
+.t-vs{font-family:var(--f-hand);font-weight:700;font-size:1.9rem;color:var(--celeste-deep)}
+.t-flag{display:block;width:58px;height:38px;margin-inline:auto;border-radius:5px;background:linear-gradient(var(--celeste) 0 33.4%,#fff 33.4% 66.6%,var(--celeste) 66.6%);position:relative;box-shadow:0 0 0 1px rgba(13,30,62,.15)}
+.t-flag::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--sol);box-shadow:0 0 0 2px rgba(246,180,14,.35)}
+.t-cake{display:block;width:58px;height:38px;margin-inline:auto}
+.t-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 20px 0;padding:12px 0;border-block:1.5px dashed rgba(13,30,62,.25)}
+.t-info dt{font:800 .6rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.t-info dd{margin:5px 0 0;font-weight:700;font-size:.92rem;line-height:1.15;color:var(--ink)}
+.t-for{margin:12px 20px 0;font-size:.95rem;color:var(--ink-soft)}
+.t-for b{color:var(--ink)}
+.barcode{height:42px;margin:12px 20px 0}
+.ticket-stub{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;padding:21px 18px 23px;background:var(--sol);color:var(--ink);font-weight:800;font-size:1.06rem;line-height:1.2;border-radius:0 0 20px 20px;
+  -webkit-mask:radial-gradient(circle at 0 0,#0000 13px,#000 13.5px) left/50.5% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 13px,#000 13.5px) right/50.5% 100% no-repeat;
+  mask:radial-gradient(circle at 0 0,#0000 13px,#000 13.5px) left/50.5% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 13px,#000 13.5px) right/50.5% 100% no-repeat}
+.ticket-stub::before{content:"";position:absolute;top:0;left:20px;right:20px;border-top:2px dashed rgba(13,30,62,.45)}
+.ticket-stub svg{width:22px;height:22px;flex:none;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.ticket.torn .ticket-stub{animation:tear .75s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes tear{25%{transform:translateY(5px) rotate(3deg)}100%{transform:translate(50px,280px) rotate(26deg);opacity:0}}
+.intro-hint{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--celeste-soft);opacity:.8;text-align:center}
+.intro-hint svg{width:18px;height:18px;flex:none}
+@media (max-width:370px){.t-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- 2. penalty game ---------- */
+#game{background:#050C1F;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#pitch{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jtxt{font-family:var(--f-display)}
+.flag-cloth{transform-box:fill-box;transform-origin:0 50%;animation:wave 1.5s ease-in-out infinite alternate}
+.flag:nth-of-type(2n) .flag-cloth{animation-duration:1.15s}
+@keyframes wave{from{transform:skewY(-9deg) scaleX(.9)}to{transform:skewY(7deg)}}
+.flash{opacity:0;animation:flash 5s linear infinite}
+@keyframes flash{0%,93%,100%{opacity:0}95%{opacity:1}}
+#crowdLower.jump{animation:crowdJump .28s ease-in-out infinite alternate}
+@keyframes crowdJump{to{transform:translateY(-4px)}}
+#reticle .ret-in{transform-box:fill-box;transform-origin:center;animation:retPulse .9s ease-in-out infinite alternate}
+@keyframes retPulse{to{transform:scale(1.18)}}
+#reticle{transition:opacity .2s}
+#reticle.locked{opacity:0}
+#keeper .m-happy,#keeper .m-sad{display:none}
+#keeper.happy .m-neutral,#keeper.sad .m-neutral{display:none}
+#keeper.happy .m-happy,#keeper.sad .m-sad{display:inline}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;pointer-events:none}
+.hud-left{display:grid;gap:6px}
+.hud-label{font:800 .66rem/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--celeste-soft)}
+.hud-stars{display:flex;gap:6px}
+.hud-stars svg{width:30px;height:30px;fill:rgba(246,180,14,.08);stroke:var(--sol);stroke-width:1.6;stroke-linejoin:round}
+.hud-stars svg.on{fill:var(--sol);animation:starPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes starPop{from{transform:scale(.3) rotate(-60deg)}}
+.hud-score{background:rgba(5,12,31,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(117,170,219,.35);border-radius:999px;padding:7px 15px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.hud-score b{font-family:var(--f-display);font-weight:400;color:var(--sol);font-size:1.15rem}
+.callout{position:absolute;left:0;right:0;top:17%;text-align:center;pointer-events:none;padding-inline:16px;opacity:0}
+.callout b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(2.6rem,12vw,5.4rem);line-height:1;color:var(--sol);text-shadow:0 3px 0 var(--night),3px 0 0 var(--night),-3px 0 0 var(--night),0 -3px 0 var(--night),0 8px 0 var(--night),0 14px 34px rgba(0,0,0,.55)}
+.callout span{display:inline-block;margin-top:14px;background:var(--paper);color:var(--ink);font-weight:700;padding:7px 16px;border-radius:999px;font-size:1rem;line-height:1.3;max-width:100%}
+.callout.save b{color:var(--paper)}
+.callout.intro b{color:var(--celeste)}
+.callout.show{animation:callout 1.7s ease forwards}
+@keyframes callout{0%{opacity:0;transform:scale(.55)}12%{opacity:1;transform:scale(1.08)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.hint{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;background:rgba(5,12,31,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(117,170,219,.35);border-radius:999px;padding:10px 18px;font-weight:600;font-size:.98rem;line-height:1.3;pointer-events:none;transition:opacity .3s}
+.hint b{color:var(--sol)}
+.hint.dim{opacity:0}
+.skip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));border:0;background:none;color:var(--celeste-soft);font-weight:700;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;padding:8px 12px}
+.win{position:absolute;inset:0;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(60% 50% at 50% 45%,rgba(8,24,51,.5),rgba(5,12,31,.9));animation:fadeIn .6s both;cursor:default}
+@keyframes fadeIn{from{opacity:0}}
+.win-card{position:relative;width:min(100%,440px);overflow:hidden;text-align:center;background:var(--paper);color:var(--ink);border-radius:24px;padding:34px 24px 28px;box-shadow:0 30px 60px rgba(0,0,0,.45);animation:winPop .75s cubic-bezier(.2,1.4,.4,1) .1s both}
+@keyframes winPop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.win-card::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(90deg,var(--celeste) 0 22px,#fff 22px 44px)}
+.win-stars{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.win-stars svg{width:36px;height:36px;fill:var(--sol);stroke:var(--sol-deep);stroke-width:1}
+.win-card h2{font-size:clamp(1.9rem,8vw,2.6rem);color:var(--ink)}
+.win-card h2>span{display:block;margin-top:4px;font-size:.78em;line-height:1.05;color:var(--celeste-deep)}
+.win-card p{margin:12px auto 22px;max-width:30ch;color:var(--ink-soft)}
+
+/* ---------- 3. the card ---------- */
+.sec{position:relative;overflow:hidden;padding-block:clamp(72px,11vw,128px)}
+.sec-head{max-width:640px;margin-bottom:clamp(32px,5vw,52px)}
+.sec-head.center{margin-inline:auto;text-align:center}
+.eyebrow{display:block;margin-bottom:14px;font:800 .78rem/1.2 var(--f-body);letter-spacing:.22em;text-transform:uppercase}
+.sec h2{font-size:clamp(2.1rem,6.4vw,3.8rem)}
+.sec-head p{margin-top:16px;font-size:1.12rem;max-width:52ch}
+.sec-head.center p{margin-inline:auto}
+.s-light{background:var(--paper);color:var(--ink)}
+.s-light .eyebrow{color:var(--celeste-deep)}
+.s-light .sec-head p{color:var(--ink-soft)}
+.s-night{background:var(--night);color:var(--paper)}
+.s-night .eyebrow{color:var(--sol)}
+.s-night .sec-head p{color:var(--celeste-soft)}
+.s-celeste{background:var(--celeste);color:var(--ink)}
+.s-celeste .eyebrow{color:var(--night)}
+.s-celeste .sec-head p{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--stripes);color:var(--ink);padding-block:calc(56px + env(safe-area-inset-top,0px)) 84px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 28% 45%,rgba(247,250,254,.95),rgba(247,250,254,.55) 65%,rgba(247,250,254,.15))}
+.hero-sun{position:absolute;width:min(120vw,860px);aspect-ratio:1;left:-22%;top:50%;margin-top:calc(min(120vw,860px) / -2);opacity:.2;animation:spin 120s linear infinite}
+.hero-sun svg{width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:36px}
+.hero-stars{display:flex;gap:6px;margin-bottom:16px}
+.hero-stars svg{width:30px;height:30px;fill:var(--sol);stroke:var(--sol-deep);stroke-width:1}
+.hero .eyebrow{color:var(--celeste-deep)}
+.hero h1{font-size:clamp(2.7rem,8.6vw,5.8rem)}
+.hero h1 .name{display:block;margin-top:.1em;font-size:.7em;line-height:1.05;color:var(--celeste-deep);overflow-wrap:break-word}
+.hero .lede{margin-top:20px;font-size:1.18rem;max-width:36ch;color:var(--ink-soft)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.jersey-box{display:grid;justify-items:center;gap:6px}
+.jersey{width:min(100%,360px);height:auto;filter:drop-shadow(0 22px 26px rgba(13,30,62,.28));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(1.5deg)}}
+.jersey-cap{font-family:var(--f-hand);font-size:1.6rem;line-height:1.2;text-align:center;color:var(--ink);max-width:22ch}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-stars,.hero-actions{justify-content:center}
+  .hero .lede{margin-inline:auto}
+  .hero-sun{left:50%;margin-left:calc(min(120vw,860px) / -2)}
+}
+
+/* cake */
+.cake-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px}
+.cake-grid .sec-head{margin-bottom:0}
+.cake{width:min(100%,400px);height:auto;margin-inline:auto;display:block;overflow:visible}
+.candle{cursor:pointer;outline:none}
+.candle:focus-visible .wick-ring{stroke:var(--sol);stroke-width:2}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .16s ease-in-out infinite alternate}
+@keyframes flicker{to{transform:scale(.9,1.08) rotate(3deg)}}
+.glow{transition:opacity .3s}
+.candle.out .flame{animation:none;transform:scale(0);transition:transform .25s ease-in}
+.candle.out .glow{opacity:0}
+.smoke{opacity:0;transform-box:fill-box;transform-origin:center}
+.candle.out .smoke{animation:smoke 1.5s ease-out forwards}
+.candle.out .smoke.s2{animation-delay:.15s}
+@keyframes smoke{0%{opacity:.75;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-44px) scale(1.8)}}
+.wish-status{margin-top:22px;font-family:var(--f-hand);font-weight:700;font-size:1.8rem;line-height:1.2;color:var(--sol);min-height:1.2em}
+.wish-actions{margin-top:16px}
+@media (max-width:760px){.cake-grid{grid-template-columns:1fr;text-align:center}.cake-grid .sec-head{margin-inline:auto}.cake-grid .sec-head p{margin-inline:auto}}
+
+/* album */
+.album-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+.pack-area{position:sticky;top:28px;display:grid;justify-items:center;gap:16px;text-align:center}
+.pack{position:relative;width:196px;height:276px;border:0;padding:0;background:none;filter:drop-shadow(0 18px 24px rgba(8,24,51,.38));transition:transform .2s}
+.pack:hover{transform:rotate(-3deg) scale(1.03)}
+.pack-top,.pack-body{position:absolute;left:0;right:0;background:linear-gradient(115deg,#1d4f8f,var(--celeste) 32%,#eef6ff 50%,var(--celeste) 68%,#1d4f8f);background-size:240% 100%;animation:foil 4s linear infinite}
+@keyframes foil{to{background-position:-240% 0}}
+.pack-top{top:0;height:34px;border-radius:12px 12px 0 0;clip-path:polygon(0 0,100% 0,100% 82%,95% 100%,90% 82%,85% 100%,80% 82%,75% 100%,70% 82%,65% 100%,60% 82%,55% 100%,50% 82%,45% 100%,40% 82%,35% 100%,30% 82%,25% 100%,20% 82%,15% 100%,10% 82%,5% 100%,0 82%)}
+.pack-body{top:30px;bottom:0;border-radius:0 0 14px 14px;display:grid;place-items:center;align-content:center;gap:8px;padding:16px;color:#fff;overflow:hidden;clip-path:polygon(0 0,5% 14px,10% 0,15% 14px,20% 0,25% 14px,30% 0,35% 14px,40% 0,45% 14px,50% 0,55% 14px,60% 0,65% 14px,70% 0,75% 14px,80% 0,85% 14px,90% 0,95% 14px,100% 0,100% 100%,0 100%)}
+.pack-body .sun{width:84px;height:84px}
+.pack-body b{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1;color:var(--night);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.pack-body small{font-weight:800;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--night)}
+.pack.open{pointer-events:none}
+.pack.open .pack-top{animation:tearTop .55s ease-in forwards}
+.pack.open .pack-body{animation:packAway .6s .35s ease-in forwards}
+@keyframes tearTop{to{transform:translate(70px,-90px) rotate(38deg);opacity:0}}
+@keyframes packAway{to{transform:translateY(60px) scale(.85);opacity:0}}
+.pack-note{font-weight:700;max-width:24ch}
+.album-book{position:relative;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,30px);box-shadow:0 26px 50px rgba(8,24,51,.25)}
+.album-book-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding-bottom:12px;margin-bottom:18px;border-bottom:2px solid var(--celeste-soft)}
+.album-book-head b{font-family:var(--f-display);font-weight:400;font-size:1.25rem}
+.album-count{font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+.slot{position:relative;border-radius:12px}
+.slot::before{content:"";position:absolute;inset:0;border-radius:12px;border:2px dashed rgba(47,111,179,.35);background:repeating-linear-gradient(45deg,rgba(117,170,219,.09) 0 10px,transparent 10px 20px)}
+.slot-ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;padding:10px;text-align:center;color:var(--ink-soft);transition:opacity .2s}
+.slot.stuck .slot-ph{opacity:0}
+.slot-num{font-family:var(--f-display);font-size:2.1rem;line-height:1;color:rgba(47,111,179,.32)}
+.slot-cap{font-size:.82rem;font-weight:700;line-height:1.2}
+.sticker{position:relative;width:100%;height:100%;display:flex;flex-direction:column;border:0;padding:6px 6px 0;border-radius:12px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 8px 18px rgba(13,30,62,.24);opacity:0;transform:scale(1.5) rotate(-14deg);pointer-events:none;cursor:zoom-in;overflow:hidden}
+.slot.stuck .sticker{opacity:1;transform:rotate(var(--r,0deg));pointer-events:auto;transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .15s,box-shadow .2s}
+.slot.stuck .sticker:hover{transform:rotate(0deg) scale(1.04);box-shadow:0 14px 28px rgba(13,30,62,.3)}
+.st-photo{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--celeste-soft)}
+.st-photo img{width:100%;height:100%;object-fit:cover}
+.st-num{position:absolute;top:12px;left:12px;background:var(--night);color:var(--sol);font-family:var(--f-display);font-size:.78rem;line-height:1;padding:5px 7px;border-radius:6px}
+.st-cap{flex:1;display:flex;align-items:flex-start;gap:7px;padding:8px 4px 9px;overflow-wrap:anywhere;font-weight:700;font-size:.86rem;line-height:1.15}
+.st-cap::before{content:"";flex:none;margin-top:3px;width:15px;height:10px;border-radius:2px;background:linear-gradient(var(--celeste) 0 33.4%,#fff 33.4% 66.6%,var(--celeste) 66.6%);box-shadow:0 0 0 1px rgba(13,30,62,.18)}
+.sticker.holo .st-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 44%,rgba(246,180,14,.35) 50%,rgba(117,170,219,.45) 56%,transparent 70%);background-size:260% 100%;mix-blend-mode:screen;animation:holo 3.2s linear infinite}
+.sticker.holo .st-photo::before{content:"Legendary";position:absolute;z-index:1;bottom:6px;right:6px;background:var(--sol);color:var(--ink);font-weight:800;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:6px}
+@keyframes holo{from{background-position:130% 0}to{background-position:-130% 0}}
+@media (max-width:860px){.album-layout{grid-template-columns:1fr}.pack-area{position:static}}
+@media (max-width:440px){.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.st-cap{font-size:.8rem}}
+
+/* profile */
+.profile{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,44px);background:#fff;color:var(--ink);border-radius:26px;padding:clamp(18px,4vw,40px);box-shadow:0 22px 50px rgba(13,30,62,.12);border:1px solid rgba(13,30,62,.07)}
+.profile-photo{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--celeste-soft)}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.profile-photo .num{position:absolute;right:14px;bottom:4px;font-family:var(--f-display);font-size:4.6rem;line-height:1.1;color:#fff;text-shadow:0 4px 0 var(--celeste-deep),0 8px 20px rgba(13,30,62,.4)}
+.stamp{position:absolute;top:22px;right:22px;transform:rotate(10deg);border:3px solid var(--heart);color:var(--heart);border-radius:12px;padding:6px 12px 5px;font-family:var(--f-display);font-size:1rem;line-height:1.05;letter-spacing:.06em;text-align:center;opacity:.9}
+.stamp small{display:block;font-family:var(--f-body);font-weight:800;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase}
+.profile-info{min-width:0}
+.profile-info h3{font-size:clamp(1.8rem,5vw,2.6rem);padding-right:120px;overflow-wrap:break-word}
+.profile-sub{margin-top:6px;color:var(--ink-soft);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:22px 0 26px}
+.facts dt{font:800 .66rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.facts dd{margin:5px 0 0;font-weight:700;line-height:1.25}
+.facts .wide{grid-column:1/-1}
+.stats{display:grid;gap:11px}
+.stat{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.4em;align-items:center;gap:12px;font-weight:700;line-height:1.2}
+.bar{height:12px;border-radius:999px;background:var(--celeste-soft);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--v);border-radius:inherit;background:linear-gradient(90deg,var(--celeste),var(--celeste-deep))}
+.bar i.max{background:linear-gradient(90deg,#FFD862,var(--sol))}
+.stat b{font-family:var(--f-display);font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.bar i.over{background:repeating-linear-gradient(45deg,#FFD862 0 8px,var(--sol) 8px 16px);background-size:22.6px 22.6px;animation:march 1s linear infinite}
+.stat.over b{color:var(--heart)}
+@keyframes march{to{background-position:22.6px 0}}
+.profile.animate .bar i{animation:grow 1.3s cubic-bezier(.2,.8,.2,1) both}
+.profile.animate .bar i.over{animation:grow 1.3s cubic-bezier(.2,.8,.2,1) both,march 1s linear infinite}
+.profile.animate .stat:nth-child(2) .bar i{animation-delay:.08s}
+.profile.animate .stat:nth-child(3) .bar i{animation-delay:.16s}
+.profile.animate .stat:nth-child(4) .bar i{animation-delay:.24s}
+.profile.animate .stat:nth-child(5) .bar i{animation-delay:.32s}
+.profile.animate .stat:nth-child(6) .bar i{animation-delay:.4s}
+@keyframes grow{from{width:0}}
+@media (max-width:760px){.profile{grid-template-columns:1fr}.profile-photo{max-width:340px;width:100%;margin-inline:auto}.profile-info h3{padding-right:0}.stamp{top:30px;right:30px}}
+@media (max-width:420px){.stat{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 2.2em;gap:10px;font-size:.92rem}}
+
+/* reasons */
+.reasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.reason{position:relative;aspect-ratio:4/5;border:0;padding:0;background:none;perspective:900px;border-radius:18px}
+.reason-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+.reason:hover .reason-in{transform:rotateY(10deg)}
+.reason.flipped .reason-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:grid;place-items:center;padding:14px;overflow:hidden}
+.front{background:repeating-linear-gradient(90deg,var(--celeste) 0 16px,#fff 16px 32px);color:var(--night);box-shadow:inset 0 0 0 3px rgba(255,255,255,.4)}
+.front .rn{font-family:var(--f-display);font-size:clamp(3.2rem,8vw,4.4rem);line-height:1;color:var(--night);text-shadow:3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff,0 7px 0 rgba(13,30,62,.18)}
+.front small{position:absolute;left:0;right:0;bottom:12px;font-weight:800;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--night)}
+.front small span{background:#fff;padding:3px 8px;border-radius:999px}
+.back{transform:rotateY(180deg);background:var(--paper);color:var(--ink);font-family:var(--f-display);font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.12;text-align:center;padding:24px 12px}
+.back .n{position:absolute;top:10px;left:12px;font-family:var(--f-display);font-size:.9rem;color:var(--celeste-deep)}
+.back .rt{display:block;text-wrap:balance}
+.back small{position:absolute;left:0;right:0;bottom:12px;font:800 .64rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--celeste-deep)}
+.sec-head.wide{max-width:820px}
+.sec-head.wide h2{font-size:clamp(1.9rem,5.4vw,3.3rem)}
+#reasonBox{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(5,12,31,.9);animation:fadeIn .25s}
+.rb-card{position:relative;width:min(100%,580px);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:22px;padding:42px clamp(22px,5vw,40px) 26px;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:winPop .5s cubic-bezier(.2,1.3,.4,1) both}
+.rb-card::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(90deg,var(--celeste) 0 22px,#fff 22px 44px)}
+.rb-head{display:flex;align-items:center;gap:16px;padding-right:40px}
+.rb-num{flex:none;display:grid;place-items:center;width:66px;height:66px;border-radius:16px;background:repeating-linear-gradient(90deg,var(--celeste) 0 11px,#fff 11px 22px);font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--night);text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff;box-shadow:inset 0 0 0 1px rgba(13,30,62,.1)}
+.rb-of{display:block;font:800 .68rem/1.2 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--celeste-deep)}
+.rb-title{margin-top:4px;font-size:clamp(1.45rem,5vw,1.95rem)}
+.rb-text{margin-top:18px;font-size:1.08rem;line-height:1.62}
+.rb-nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.rb-nav .btn{padding:12px 20px;font-size:1rem}
+.rb-close{position:absolute;top:22px;right:16px;width:40px;height:40px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--celeste-soft);color:var(--ink)}
+.rb-close svg{width:18px;height:18px}
+.reasons-note{margin-top:26px;text-align:center;font-family:var(--f-hand);font-size:1.6rem;color:var(--celeste)}
+@media (max-width:860px){.reasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* letter */
+.envelope{position:relative;display:block;width:min(100%,520px);aspect-ratio:1.55;margin-inline:auto;border:0;padding:0;background:none;border-radius:16px}
+.env-back{position:absolute;inset:0;border-radius:16px;background:#E2EDF8;box-shadow:0 26px 50px rgba(8,24,51,.32)}
+.env-paper{position:absolute;left:7%;right:7%;top:9%;bottom:8%;border-radius:8px;background:var(--paper);transition:transform .6s .25s cubic-bezier(.3,1.2,.5,1)}
+.env-paper::before{content:"";position:absolute;left:12%;right:12%;top:18%;height:40%;background:repeating-linear-gradient(transparent 0 14px,rgba(117,170,219,.45) 14px 16px)}
+.env-front{position:absolute;inset:0;border-radius:16px;overflow:hidden;pointer-events:none}
+.env-front::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#F3F8FD 50%,transparent 50.3%) left/50.2% 100% no-repeat,linear-gradient(to top left,#F3F8FD 50%,transparent 50.3%) right/50.2% 100% no-repeat}
+.env-front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:#EAF2FB;clip-path:polygon(0 100%,50% 18%,100% 100%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:60%;transform-origin:top;transition:transform .6s cubic-bezier(.5,0,.3,1);z-index:3}
+.env-flap::before{content:"";position:absolute;inset:0;background:var(--night);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:16px 16px 0 0}
+.env-seal{position:absolute;left:50%;top:60%;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:4;transition:opacity .25s;filter:drop-shadow(0 4px 6px rgba(13,30,62,.35))}
+.env-seal svg{width:100%;height:100%}
+.env-to{position:absolute;left:0;right:0;bottom:12%;z-index:4;font-family:var(--f-hand);font-weight:700;font-size:clamp(1.4rem,4.5vw,1.9rem);line-height:1.1;color:var(--ink);text-align:center;pointer-events:none}
+.env-to small{display:block;font-family:var(--f-body);font-weight:800;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--celeste-deep)}
+.envelope:hover .env-flap{transform:rotateX(18deg)}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.envelope.open .env-seal{opacity:0}
+.envelope.open .env-paper{transform:translateY(-38%)}
+.letter{position:relative;max-width:640px;margin-inline:auto;background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(26px,6vw,54px) clamp(22px,6vw,56px);box-shadow:0 26px 50px rgba(8,24,51,.28);font-family:var(--f-hand);font-weight:500;font-size:clamp(1.38rem,3.6vw,1.68rem);line-height:1.42;transform-origin:50% 100%;animation:letterUp .9s cubic-bezier(.2,1.1,.3,1) both}
+.letter::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:10px 10px 0 0;background:repeating-linear-gradient(90deg,var(--celeste) 0 22px,#fff 22px 44px)}
+.letter p+p{margin-top:.65em}
+.letter .sign{margin-top:1.1em;text-align:right;color:var(--celeste-deep);font-weight:700}
+@keyframes letterUp{from{opacity:0;transform:translateY(60px) scale(.92)}}
+
+/* finale */
+.finale{text-align:center;background:radial-gradient(60% 40% at 0% 0%,rgba(255,244,214,.18),transparent 60%),radial-gradient(60% 40% at 100% 0%,rgba(255,244,214,.18),transparent 60%),linear-gradient(#0A1B3E,#050C1F)}
+.trophy{display:block;width:118px;height:auto;margin:0 auto;filter:drop-shadow(0 0 30px rgba(246,180,14,.35))}
+.finale h2{margin-top:20px;font-size:clamp(2.2rem,7vw,4rem)}
+.finale .lede{margin:16px auto 0;max-width:40ch;font-size:1.15rem;color:var(--celeste-soft)}
+.finale-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.finale .btn.ghost{color:var(--paper)}
+.foot{background:#040A19;color:var(--celeste-soft);text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));font-size:.95rem}
+.foot b{color:var(--paper)}
+
+/* overlays */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65}
+#soundBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(5,12,31,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--paper);box-shadow:0 0 0 1.5px rgba(117,170,219,.55),0 8px 20px rgba(0,0,0,.3)}
+#soundBtn svg{width:22px;height:22px}
+body.in-game #soundBtn{top:calc(66px + env(safe-area-inset-top,0px));bottom:auto}
+#lightbox{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(5,12,31,.94);animation:fadeIn .25s}
+.lb-fig{margin:0;display:grid;justify-items:center;gap:14px;max-width:min(100%,920px)}
+.lb-fig img{max-height:72vh;width:auto;max-width:100%;border-radius:10px;border:7px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.lb-fig figcaption{font-family:var(--f-hand);font-weight:700;font-size:clamp(1.5rem,5vw,2rem);line-height:1.2;color:var(--paper);text-align:center}
+.lb-fig small{font-family:var(--f-body);font-size:.85rem;font-weight:700;color:var(--celeste);letter-spacing:.1em}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.12);color:var(--paper)}
+.lb-btn:hover{background:rgba(255,255,255,.22)}
+.lb-btn svg{width:22px;height:22px}
+.lb-close{top:calc(16px + env(safe-area-inset-top,0px));right:16px}
+.lb-prev{left:12px;top:50%;margin-top:-24px}
+.lb-next{right:12px;top:50%;margin-top:-24px}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-sun,.jersey,.flag-cloth,.pack-top,.pack-body,.kc-heart,.flash,#reticle .ret-in,.ticket-stub svg{animation:none!important}
+  .reason-in{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+<!-- ============ 1. THE TICKET ============ -->
+<section class="screen" id="intro" aria-label="Match ticket">
+  <p class="intro-kicker">Tonight · Stadium of Love</p>
+  <div class="ticket" id="ticket">
+    <div class="ticket-main">
+      <div class="t-band"><span>Admit one</span><b>Nº 0010</b></div>
+      <div class="t-stripes"></div>
+      <div class="t-match">
+        <div class="t-team"><span class="t-flag"></span><b>Argentina</b></div>
+        <span class="t-vs">vs</span>
+        <div class="t-team">
+          <svg class="t-cake" viewBox="0 0 58 38" aria-hidden="true"><rect x="12" y="18" width="34" height="17" rx="4" fill="#75AADB"/><path d="M12 22q4 4 8 0t8 0t9 0t9 0v-3H12z" fill="#fff"/><rect x="18" y="10" width="22" height="10" rx="3" fill="#fff"/><rect x="28" y="3" width="2.4" height="7" rx="1" fill="#F6B40E"/><circle cx="29.2" cy="2.4" r="2" fill="#FF8A3D"/></svg>
+          <b>Your Birthday</b>
+        </div>
+      </div>
+      <dl class="t-info">
+        <div><dt>Date</dt><dd data-f="ticketDate">25·12·26</dd></div>
+        <div><dt>Gate</dt><dd>10</dd></div>
+        <div><dt>Section</dt><dd>My heart</dd></div>
+        <div><dt>Seat</dt><dd>Next to me</dd></div>
+      </dl>
+      <p class="t-for">Valid only for <b data-f="his">My Love</b></p>
+      <svg class="barcode" id="barcode" viewBox="0 0 300 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <button class="ticket-stub" id="tearBtn" type="button">
+      <span>Tear here to enter the stadium</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="intro-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Turn your sound on for the full stadium</p>
+</section>
+
+<!-- ============ 2. THE PENALTY ============ -->
+<section class="screen" id="game" hidden aria-label="Penalty game">
+  <svg id="pitch" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030816"/><stop offset="1" stop-color="#0D2149"/></linearGradient>
+      <radialGradient id="flood"><stop offset="0" stop-color="#FFF9E6" stop-opacity=".95"/><stop offset=".25" stop-color="#FFF1C2" stop-opacity=".4"/><stop offset="1" stop-color="#FFF1C2" stop-opacity="0"/></radialGradient>
+      <pattern id="crowd" width="36" height="18" patternUnits="userSpaceOnUse">
+        <rect width="36" height="18" fill="#10244D"/>
+        <circle cx="4" cy="6" r="3.7" fill="#75AADB"/><circle cx="13" cy="5" r="3.7" fill="#F7FAFE"/><circle cx="22" cy="7" r="3.7" fill="#75AADB"/><circle cx="31" cy="5" r="3.7" fill="#E9D2B4"/>
+        <circle cx="8" cy="14" r="3.7" fill="#F7FAFE"/><circle cx="17" cy="15" r="3.7" fill="#3D7DC4"/><circle cx="26" cy="14" r="3.7" fill="#75AADB"/><circle cx="35" cy="15" r="3.7" fill="#F6B40E"/>
+      </pattern>
+      <pattern id="crowd2" width="24" height="12" patternUnits="userSpaceOnUse">
+        <rect width="24" height="12" fill="#0C1C3D"/>
+        <circle cx="3" cy="4" r="2.5" fill="#75AADB"/><circle cx="9" cy="3.5" r="2.5" fill="#DDE8F5"/><circle cx="15" cy="4.5" r="2.5" fill="#3D7DC4"/><circle cx="21" cy="3.5" r="2.5" fill="#DDE8F5"/>
+        <circle cx="6" cy="10" r="2.5" fill="#DDE8F5"/><circle cx="12" cy="10.5" r="2.5" fill="#75AADB"/><circle cx="18" cy="10" r="2.5" fill="#E9D2B4"/><circle cx="24" cy="10.5" r="2.5" fill="#75AADB"/>
+      </pattern>
+      <linearGradient id="standShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030816" stop-opacity=".9"/><stop offset=".55" stop-color="#030816" stop-opacity=".25"/><stop offset="1" stop-color="#030816" stop-opacity="0"/></linearGradient>
+      <pattern id="netP" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#fff" stroke-width=".7" stroke-opacity=".6"/></pattern>
+      <radialGradient id="ballShade" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#0D1E3E" stop-opacity="0"/><stop offset="1" stop-color="#0D1E3E" stop-opacity=".4"/></radialGradient>
+      <clipPath id="ballClip"><circle r="16"/></clipPath>
+      <clipPath id="shirtClip"><path d="M-23 -150Q0 -153 23 -150L28 -90Q0 -85 -28 -90Z"/></clipPath>
+      <linearGradient id="shirtShade" x1="0" x2="1"><stop offset="0" stop-color="#0D1E3E" stop-opacity=".28"/><stop offset=".3" stop-color="#0D1E3E" stop-opacity="0"/><stop offset=".7" stop-color="#0D1E3E" stop-opacity="0"/><stop offset="1" stop-color="#0D1E3E" stop-opacity=".28"/></linearGradient>
+      <linearGradient id="pitchFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030816" stop-opacity=".35"/><stop offset=".25" stop-color="#030816" stop-opacity="0"/></linearGradient>
+    </defs>
+
+    <!-- stands -->
+    <rect x="-1000" y="-700" width="2400" height="2000" fill="url(#skyG)"/>
+    <rect x="-1000" y="-70" width="2400" height="118" fill="url(#crowd2)" opacity=".6"/>
+    <rect x="-1000" y="48" width="2400" height="10" fill="#081530"/>
+    <rect x="-1000" y="57" width="2400" height="2" fill="#75AADB" opacity=".35"/>
+    <g id="crowdLower"><rect x="-1000" y="59" width="2400" height="182" fill="url(#crowd)"/></g>
+    <rect x="-1000" y="-70" width="2400" height="310" fill="url(#standShade)"/>
+    <g id="flashes"></g>
+    <g id="flags"></g>
+    <circle cx="-30" cy="-40" r="210" fill="url(#flood)"/>
+    <circle cx="430" cy="-40" r="210" fill="url(#flood)"/>
+    <g fill="#FFF8E1"><rect x="-64" y="-74" width="58" height="22" rx="3" opacity=".95"/><rect x="406" y="-74" width="58" height="22" rx="3" opacity=".95"/></g>
+
+    <!-- LED boards -->
+    <rect x="-1000" y="236" width="2400" height="27" fill="#061029"/>
+    <rect x="-1000" y="236" width="2400" height="1.6" fill="#75AADB" opacity=".7"/>
+    <g id="ledG"><text id="ledText" class="jtxt" x="-1000" y="255" font-size="13" fill="#75AADB" letter-spacing="1"></text></g>
+
+    <!-- pitch -->
+    <rect x="-1000" y="262" width="2400" height="1100" fill="#2F9149"/>
+    <g id="mow" fill="#287F3E"></g>
+    <rect x="-1000" y="262" width="2400" height="300" fill="url(#pitchFade)"/>
+    <rect x="-1000" y="298.8" width="2400" height="2.4" fill="#fff" opacity=".9"/>
+    <path d="M-182 300L-429 346H829L582 300" fill="none" stroke="#fff" stroke-width="2.4" stroke-opacity=".85"/>
+    <ellipse cx="200" cy="575" rx="6" ry="2.4" fill="#fff" opacity=".9"/>
+
+    <!-- goal net -->
+    <g id="net">
+      <rect x="70" y="204" width="260" height="87" fill="#030816" opacity=".38"/>
+      <rect x="70" y="204" width="260" height="87" fill="url(#netP)"/>
+      <path d="M62 200L70 204V291L62 300Z" fill="url(#netP)"/>
+      <path d="M338 200L330 204V291L338 300Z" fill="url(#netP)"/>
+      <path d="M62 200H338L330 204H70Z" fill="url(#netP)"/>
+      <path d="M70 291H330L338 300H62Z" fill="url(#netP)" opacity=".6"/>
+      <rect x="70" y="204" width="260" height="87" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>
+    </g>
+
+    <!-- keeper -->
+    <ellipse id="kShadow" cx="200" cy="301" rx="24" ry="4.5" fill="#000" opacity=".3"/>
+    <g id="keeper" transform="translate(200 264) scale(.85)">
+      <g id="kArmL" transform="rotate(-62 -14 -14)"><path d="M-14 -14L-8 -46" stroke="#FF8A3D" stroke-width="9" stroke-linecap="round"/><circle cx="-7" cy="-52" r="8" fill="#C8F542" stroke="#7FA51A" stroke-width="1.5"/></g>
+      <g id="kArmR" transform="rotate(62 14 -14)"><path d="M14 -14L8 -46" stroke="#FF8A3D" stroke-width="9" stroke-linecap="round"/><circle cx="7" cy="-52" r="8" fill="#C8F542" stroke="#7FA51A" stroke-width="1.5"/></g>
+      <rect x="-13" y="17" width="10" height="20" rx="4" fill="#FF8A3D"/>
+      <rect x="3" y="17" width="10" height="20" rx="4" fill="#FF8A3D"/>
+      <rect x="-15.5" y="34" width="13" height="7" rx="3" fill="#151515"/>
+      <rect x="2.5" y="34" width="13" height="7" rx="3" fill="#151515"/>
+      <rect x="-17" y="4" width="34" height="16" rx="6" fill="#1F2A44"/>
+      <rect x="-18" y="-20" width="36" height="30" rx="11" fill="#FF8A3D"/>
+      <path d="M-17 -8H17" stroke="#E2672A" stroke-width="5"/>
+      <text x="0" y="7" class="jtxt" font-size="10" text-anchor="middle" fill="#fff">1</text>
+      <circle cx="0" cy="-33" r="15" fill="#F2C29B"/>
+      <path d="M-15 -35Q-15 -50 0 -50Q15 -50 15 -35Q9 -42 0 -41Q-9 -42 -15 -35Z" fill="#2B1F17"/>
+      <circle cx="-5" cy="-31" r="1.9" fill="#1A1A1A"/><circle cx="5" cy="-31" r="1.9" fill="#1A1A1A"/>
+      <path d="M-8.5 -36.5L-3 -35.5M8.5 -36.5L3 -35.5" stroke="#2B1F17" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="-9" cy="-26" r="2.6" fill="#FF8FA3" opacity=".5"/><circle cx="9" cy="-26" r="2.6" fill="#FF8FA3" opacity=".5"/>
+      <path class="m-neutral" d="M-4 -25H4" stroke="#7A3B2A" stroke-width="1.8" stroke-linecap="round"/>
+      <path class="m-happy" d="M-5 -26.5Q0 -21 5 -26.5" fill="none" stroke="#7A3B2A" stroke-width="1.8" stroke-linecap="round"/>
+      <path class="m-sad" d="M-5 -22.5Q0 -27 5 -22.5" fill="none" stroke="#7A3B2A" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- ball -->
+    <ellipse id="ballShadow" cx="200" cy="575" rx="15" ry="4" fill="#000" opacity=".3"/>
+    <g id="ball" transform="translate(200 559)">
+      <circle r="16" fill="#fff"/>
+      <g clip-path="url(#ballClip)"><g id="ballSpin" fill="#16213A">
+        <path d="M0 -6L5.7 -1.9L3.5 4.9H-3.5L-5.7 -1.9Z"/>
+        <path d="M0 -13L5 -17L0 -22L-5 -17Z"/>
+        <path d="M12.4 -4L17.6 -2.2L18 -9L12.2 -10.2Z"/>
+        <path d="M7.6 10.5L9.4 16L15.4 12.6L12.6 7.4Z"/>
+        <path d="M-7.6 10.5L-9.4 16L-15.4 12.6L-12.6 7.4Z"/>
+        <path d="M-12.4 -4L-17.6 -2.2L-18 -9L-12.2 -10.2Z"/>
+        <path d="M0 -6V-13M5.7 -1.9L12.4 -4M3.5 4.9L7.6 10.5M-3.5 4.9L-7.6 10.5M-5.7 -1.9L-12.4 -4" stroke="#16213A" stroke-width="1.1"/>
+      </g></g>
+      <circle r="16" fill="url(#ballShade)"/>
+      <circle r="16" fill="none" stroke="#16213A" stroke-opacity=".5" stroke-width="1"/>
+    </g>
+
+    <!-- goal frame -->
+    <g fill="#fff">
+      <rect x="57" y="197" width="6" height="104" rx="2"/>
+      <rect x="337" y="197" width="6" height="104" rx="2"/>
+      <rect x="57" y="196" width="286" height="6" rx="2"/>
+    </g>
+    <rect x="61" y="202" width="2" height="98" fill="#B9C8DB"/>
+    <rect x="341" y="202" width="2" height="98" fill="#B9C8DB"/>
+
+    <!-- aim -->
+    <g id="reticle" transform="translate(200 250)">
+      <g class="ret-in">
+        <circle r="13" fill="#F6B40E" fill-opacity=".16"/>
+        <circle r="13" fill="none" stroke="#F6B40E" stroke-width="2.6"/>
+        <circle r="2.8" fill="#F6B40E"/>
+        <path d="M0 -20V-15M0 15V20M-20 0H-15M15 0H20" stroke="#F6B40E" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- the number 10, seen from behind -->
+    <g id="messi" transform="translate(268 655) scale(.8)">
+      <ellipse cx="0" cy="1" rx="36" ry="7" fill="#000" opacity=".28"/>
+      <g id="mLegR">
+        <rect x="5" y="-60" width="13" height="30" rx="6" fill="#E3A982"/>
+        <rect x="4.5" y="-36" width="14" height="30" rx="5" fill="#fff"/>
+        <rect x="4.5" y="-36" width="14" height="5" fill="#75AADB"/>
+        <rect x="2" y="-9" width="19" height="10" rx="4.5" fill="#1B1B1B"/>
+        <rect x="3" y="-3.5" width="17" height="2" rx="1" fill="#F6B40E"/>
+      </g>
+      <g id="mLegL">
+        <rect x="-18" y="-60" width="13" height="30" rx="6" fill="#E3A982"/>
+        <rect x="-18.5" y="-36" width="14" height="30" rx="5" fill="#fff"/>
+        <rect x="-18.5" y="-36" width="14" height="5" fill="#75AADB"/>
+        <rect x="-21" y="-9" width="19" height="10" rx="4.5" fill="#1B1B1B"/>
+        <rect x="-20" y="-3.5" width="17" height="2" rx="1" fill="#F6B40E"/>
+      </g>
+      <path d="M-25 -94H25L28 -56Q16 -51 3 -55L0 -63L-3 -55Q-16 -51 -28 -56Z" fill="#151515"/>
+      <path d="M23 -92L26 -58" stroke="#fff" stroke-width="2" stroke-opacity=".7"/>
+      <path d="M-23 -92L-26 -58" stroke="#fff" stroke-width="2" stroke-opacity=".7"/>
+      <g id="mArmL">
+        <path d="M-30 -145L-21 -147L-22 -124L-33 -125Z" fill="#75AADB"/>
+        <path d="M-26.5 -146L-24 -146.5L-24.5 -124.5L-27.5 -124.7Z" fill="#fff"/>
+        <rect x="-33.6" y="-137" width="12.6" height="5" fill="#F6B40E"/>
+        <rect x="-31.5" y="-126" width="9" height="27" rx="4.5" fill="#E3A982"/>
+        <circle cx="-27" cy="-98" r="5.5" fill="#E3A982"/>
+      </g>
+      <g id="mArmR">
+        <path d="M30 -145L21 -147L22 -124L33 -125Z" fill="#75AADB"/>
+        <path d="M26.5 -146L24 -146.5L24.5 -124.5L27.5 -124.7Z" fill="#fff"/>
+        <rect x="22.5" y="-126" width="9" height="27" rx="4.5" fill="#E3A982"/>
+        <circle cx="27" cy="-98" r="5.5" fill="#E3A982"/>
+      </g>
+      <g clip-path="url(#shirtClip)">
+        <rect x="-30" y="-156" width="60" height="70" fill="#75AADB"/>
+        <rect x="-19.3" y="-156" width="7.7" height="70" fill="#fff"/>
+        <rect x="-3.85" y="-156" width="7.7" height="70" fill="#fff"/>
+        <rect x="11.6" y="-156" width="7.7" height="70" fill="#fff"/>
+        <rect x="-30" y="-156" width="60" height="70" fill="url(#shirtShade)"/>
+      </g>
+      <text x="0" y="-127" class="jtxt" font-size="8.5" text-anchor="middle" fill="#0B1C3A" letter-spacing=".6">MESSI</text>
+      <text x="0" y="-97" class="jtxt" font-size="29" text-anchor="middle" fill="#0B1C3A">10</text>
+      <rect x="-6" y="-160" width="12" height="13" rx="3" fill="#D99C74"/>
+      <path d="M-8 -149Q0 -145 8 -149" stroke="#0B1C3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-16" cy="-157" rx="8" ry="6" fill="#4A2E1B"/>
+      <ellipse cx="16" cy="-157" rx="8" ry="6" fill="#4A2E1B"/>
+      <circle cx="0" cy="-178" r="23" fill="#E3A982"/>
+      <path d="M-24 -176C-25 -196 -12 -204 0 -204C12 -204 25 -196 24 -176C23 -166 18 -160 12 -158Q6 -161 0 -158Q-6 -161 -12 -158C-18 -160 -23 -166 -24 -176Z" fill="#5A3A22"/>
+      <path d="M-10 -198Q-4 -186 -8 -172M4 -200Q10 -188 6 -174" stroke="#7A5234" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-23.5" cy="-174" rx="4" ry="6.5" fill="#E3A982"/>
+      <ellipse cx="23.5" cy="-174" rx="4" ry="6.5" fill="#E3A982"/>
+    </g>
+  </svg>
+
+  <div class="hud">
+    <div class="hud-left">
+      <span class="hud-label">Earn the 3 stars</span>
+      <div class="hud-stars" id="hudStars"></div>
+    </div>
+    <div class="hud-score"><b id="goalCount">0</b> / 3 goals</div>
+  </div>
+  <div class="callout" id="callout" aria-live="polite"><b></b><span></span></div>
+  <p class="hint" id="hint">Tap anywhere to shoot. <b>Aim away from the keeper.</b></p>
+  <button class="skip" id="skipBtn" type="button" hidden>Skip to the card</button>
+  <div class="win" id="winPanel" hidden>
+    <div class="win-card">
+      <div class="win-stars" data-stars></div>
+      <h2>Happy birthday, <span><span data-f="his">My Love</span>!</span></h2>
+      <p>Three penalties, three stars. Your birthday card is unlocked.</p>
+      <button class="btn gold" id="openCardBtn" type="button">Open your card
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. THE CARD ============ -->
+<main id="card" hidden>
+  <section class="hero">
+    <div class="hero-sun" data-sun></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-stars" data-stars></div>
+        <span class="eyebrow">Match day · <span data-f="matchDate">25 December 2026</span></span>
+        <h1>Happy birthday, <span class="name" data-f="his">My Love</span></h1>
+        <p class="lede">You scored all three stars, so tonight the whole stadium is singing for you. Keep scrolling, your birthday match has a few more surprises.</p>
+        <div class="hero-actions">
+          <button class="btn" id="singBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+            <span>Play your song</span>
+          </button>
+        </div>
+      </div>
+      <div class="jersey-box">
+        <svg class="jersey" viewBox="0 0 320 330" role="img" aria-label="Your Argentina shirt with your name on the back">
+          <defs>
+            <clipPath id="jClip"><path d="M104 18Q160 34 216 18L300 58L272 132L238 116L240 312Q160 324 80 312L82 116L48 132L20 58Z"/></clipPath>
+            <linearGradient id="jShade" x1="0" x2="1"><stop offset="0" stop-color="#0D1E3E" stop-opacity=".22"/><stop offset=".28" stop-color="#0D1E3E" stop-opacity="0"/><stop offset=".72" stop-color="#0D1E3E" stop-opacity="0"/><stop offset="1" stop-color="#0D1E3E" stop-opacity=".22"/></linearGradient>
+          </defs>
+          <g clip-path="url(#jClip)">
+            <rect width="320" height="330" fill="#75AADB"/>
+            <g fill="#fff"><rect x="43" width="26" height="330"/><rect x="95" width="26" height="330"/><rect x="147" width="26" height="330"/><rect x="199" width="26" height="330"/><rect x="251" width="26" height="330"/></g>
+            <rect width="320" height="330" fill="url(#jShade)"/>
+            <path d="M25 62L51 128M295 62L269 128" stroke="#0D1E3E" stroke-width="11"/>
+            <path d="M80 306Q160 318 240 306" stroke="#0D1E3E" stroke-width="6" fill="none" opacity=".25"/>
+          </g>
+          <path d="M104 18Q160 34 216 18Q160 46 104 18Z" fill="#0D1E3E"/>
+          <g fill="#F6B40E" transform="translate(160 62)">
+            <path transform="translate(-22 0) scale(.42)" d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5L2.6 9.4l6.55-.85z" />
+            <path transform="translate(-5 -3) scale(.42)" d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5L2.6 9.4l6.55-.85z" />
+            <path transform="translate(12 0) scale(.42)" d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5L2.6 9.4l6.55-.85z" />
+          </g>
+          <text id="jName" class="jtxt" x="160" y="116" text-anchor="middle" font-size="32" fill="#0D1E3E" stroke="#fff" stroke-width="4" paint-order="stroke" letter-spacing="2">MY LOVE</text>
+          <text id="jNum" class="jtxt" x="160" y="262" text-anchor="middle" font-size="132" fill="#0D1E3E" stroke="#fff" stroke-width="6" paint-order="stroke">10</text>
+          <path d="M104 18Q160 34 216 18L300 58L272 132L238 116L240 312Q160 324 80 312L82 116L48 132L20 58Z" fill="none" stroke="#0D1E3E" stroke-opacity=".25" stroke-width="2"/>
+        </svg>
+        <p class="jersey-cap" id="jerseyCap">Your shirt, your number. Tonight the stadium is yours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-night" id="wish">
+    <div class="wrap cake-grid">
+      <div class="sec-head">
+        <span class="eyebrow">Halftime</span>
+        <h2>Make a wish</h2>
+        <p>Close your eyes, make your wish, then tap each candle to blow it out. I'm blowing with you from here.</p>
+        <p class="wish-status" id="wishStatus" aria-live="polite"></p>
+        <div class="wish-actions"><button class="btn ghost" id="relightBtn" type="button" hidden>Light them again</button></div>
+      </div>
+      <svg class="cake" id="cake" viewBox="0 0 320 320" role="group" aria-label="Birthday cake with number candles">
+        <defs>
+          <clipPath id="tierB"><rect x="40" y="186" width="240" height="96" rx="16"/></clipPath>
+          <clipPath id="tierT"><rect x="78" y="118" width="164" height="78" rx="14"/></clipPath>
+          <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7D1"/><stop offset=".5" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+          <radialGradient id="glowG"><stop offset="0" stop-color="#FFD45E" stop-opacity=".55"/><stop offset="1" stop-color="#FFD45E" stop-opacity="0"/></radialGradient>
+          <pattern id="candleP" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#75AADB"/></pattern>
+          <linearGradient id="tierShade" x1="0" x2="1"><stop offset="0" stop-color="#0D1E3E" stop-opacity=".2"/><stop offset=".22" stop-color="#0D1E3E" stop-opacity="0"/><stop offset=".78" stop-color="#0D1E3E" stop-opacity="0"/><stop offset="1" stop-color="#0D1E3E" stop-opacity=".2"/></linearGradient>
+        </defs>
+        <ellipse cx="160" cy="292" rx="152" ry="20" fill="#2A4677"/>
+        <ellipse cx="160" cy="286" rx="142" ry="15" fill="#E6EFF9"/>
+        <g clip-path="url(#tierB)">
+          <rect x="40" y="186" width="240" height="96" fill="#75AADB"/>
+          <g fill="#fff" id="tierStripes"></g>
+          <path id="dripB" fill="#fff"/>
+          <rect x="40" y="186" width="240" height="96" fill="url(#tierShade)"/>
+        </g>
+        <g id="cakeSun"></g>
+        <ellipse cx="160" cy="190" rx="120" ry="11" fill="#fff"/>
+        <g clip-path="url(#tierT)">
+          <rect x="78" y="118" width="164" height="78" fill="#fff"/>
+          <path id="dripT" fill="#75AADB"/>
+          <rect x="78" y="118" width="164" height="78" fill="url(#tierShade)"/>
+        </g>
+        <ellipse cx="160" cy="121" rx="82" ry="10" fill="#8DBBE4"/>
+        <g id="cakeBalls"></g>
+        <g id="candles"></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="sec s-celeste" id="album">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Collection <span data-f="year">2026</span></span>
+        <h2>Our sticker album</h2>
+        <p>Every sticker is one of our moments. Open the pack and complete the collection.</p>
+      </div>
+      <div class="album-layout">
+        <div class="pack-area">
+          <button class="pack" id="pack" type="button" aria-label="Open the sticker pack">
+            <span class="pack-top"></span>
+            <span class="pack-body"><span class="sun" data-sun></span><b>PACK</b><small>Birthday edition</small><small><span id="packCount">8</span> stickers inside</small></span>
+          </button>
+          <p class="pack-note" id="packNote">Tap the pack to open it</p>
+        </div>
+        <div class="album-book">
+          <div class="album-book-head"><b>Page 10 · Us</b><span class="album-count" id="albumCount">0 / 8</span></div>
+          <div class="album-grid" id="albumGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-light" id="profile">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Scouting report</span>
+        <h2>Player profile</h2>
+        <p>Official notes from your number one fan, after years of close observation.</p>
+      </div>
+      <article class="profile" id="profileCard">
+        <div class="profile-photo"><img id="profileImg" alt=""><span class="num" data-f="number">10</span></div>
+        <div class="profile-info">
+          <h3 data-f="his">My Love</h3>
+          <p class="profile-sub">Shirt Nº <span data-f="number">10</span> · Argentina fan since forever</p>
+          <dl class="facts" id="facts"></dl>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="stamp" aria-hidden="true">CALLED UP<small>for life</small></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec s-night" id="reasons">
+    <div class="wrap">
+      <div class="sec-head center wide">
+        <span class="eyebrow">Season review · Year 25</span>
+        <h2>Ten things your 25th year has shown me about you</h2>
+        <p>Tap each shirt to read it.</p>
+      </div>
+      <div class="reasons" id="reasonGrid"></div>
+      <p class="reasons-note">and a thousand more I'll tell you in person.</p>
+    </div>
+  </section>
+
+
+  <section class="sec s-celeste" id="letterSec">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Post-match message</span>
+        <h2>A letter for you</h2>
+      </div>
+      <button class="envelope" id="envelope" type="button" aria-label="Open the letter">
+        <span class="env-back"></span>
+        <span class="env-paper"></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal" data-sun></span>
+        <span class="env-to"><small>Tap to open</small>For <span data-f="his">My Love</span></span>
+      </button>
+      <article class="letter" id="letter" hidden></article>
+    </div>
+  </section>
+
+  <section class="sec finale s-night" id="finale">
+    <div class="wrap">
+      <svg class="trophy" viewBox="0 0 200 250" aria-hidden="true">
+        <defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#B87E00"/><stop offset=".45" stop-color="#FFE18C"/><stop offset="1" stop-color="#D49A0B"/></linearGradient></defs>
+        <g fill="#F6B40E"><path transform="translate(50 0) scale(1.1)" d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5L2.6 9.4l6.55-.85z"/><path transform="translate(87 -8) scale(1.1)" d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5L2.6 9.4l6.55-.85z"/><path transform="translate(124 0) scale(1.1)" d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5L2.6 9.4l6.55-.85z"/></g>
+        <path d="M52 62C16 60 16 122 66 124M148 62C184 60 184 122 134 124" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"/>
+        <path d="M46 44H154C154 116 132 150 100 156C68 150 46 116 46 44Z" fill="url(#gold)"/>
+        <path d="M62 54C62 98 72 128 88 140" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+        <rect x="90" y="154" width="20" height="30" fill="url(#gold)"/>
+        <rect x="68" y="182" width="64" height="14" rx="4" fill="url(#gold)"/>
+        <rect x="56" y="196" width="88" height="34" rx="6" fill="#11295A"/>
+        <rect x="70" y="206" width="60" height="14" rx="3" fill="#F6B40E" fill-opacity=".9"/>
+      </svg>
+      <h2>You'll always be my champion</h2>
+      <p class="lede">Happy birthday, <span data-f="his">My Love</span>. I love you with all my heart.</p>
+      <div class="finale-actions">
+        <button class="btn gold" id="celebrateBtn" type="button">Celebrate again</button>
+        <button class="btn ghost" id="replayBtn" type="button">Take the penalty again</button>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">Made with love by <b data-f="her">your girl</b>, for <b data-f="his">My Love</b>. <span data-f="matchDate">25 December 2026</span>.</footer>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="reasonBox" role="dialog" aria-modal="true" aria-labelledby="rbTitle" hidden>
+  <article class="rb-card">
+    <button class="rb-close" id="rbClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="rb-head"><span class="rb-num" id="rbNum">1</span><div><span class="rb-of" id="rbOf">1 of 10</span><h3 class="rb-title" id="rbTitle"></h3></div></div>
+    <p class="rb-text" id="rbText"></p>
+    <div class="rb-nav">
+      <button class="btn ghost" id="rbPrev" type="button">Previous</button>
+      <button class="btn" id="rbNext" type="button"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </article>
+</div>
+<button id="soundBtn" type="button" aria-label="Mute sound" hidden></button>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><br><small id="lbCount"></small></figcaption></figure>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+/* =====================================================================
+   EVERYTHING PERSONAL LIVES HERE
+   ===================================================================== */
+const CARD = {
+  his: "Kevindut Nathanael D",   // his name (big headline)
+  jersey: "KEVINDUT",            // name printed on the back of his shirt
+  number: 26,                    // shirt number = his new age (also the cake candles)
+  her: "Angie",                  // your name, used to sign the letter
+  matchDate: "25 December 2026",
+  ticketDate: "25·12·26",
+  year: "2026",
+  photos: [
+    { src: "photos/01.jpg", caption: "Considered as Our First Date" },
+    { src: "photos/02.jpg", caption: "Photo with Nailong" },
+    { src: "photos/03.jpg", caption: "You got peed on :3" },
+    { src: "photos/04.jpg", caption: "WHAT ARE YOU DOING CYG" },
+    { src: "photos/05.jpg", caption: "Prepare urself for merbabu thekelan 2027" },
+    { src: "photos/06.jpg", caption: "WKWKWKKWKKWW INI GEBLEK", pos: "50% 62%" },
+    { src: "photos/07.jpg", caption: "With ur favorite cat" },
+    { src: "photos/08.jpg", caption: "Happy Anniv <3" }
+  ],
+  profilePhoto: { src: "photos/09.jpg", pos: "50% 26%" },
+  facts: [
+    ["Position", "Boyfriend, Driver, Muncher, Kentuter, and so much more"],
+    ["Club", "Long Distance FC"],
+    ["Strong foot", "Both: hugs and kisses"],
+    ["Contract", "Lifetime, no release clause"]
+  ],
+  stats: [
+    ["Hugs", 98], ["Kindness", 99], ["Fat", 101],
+    ["Patience", 99], ["Empathy", 99], ["Tranquility", 99]
+  ],
+  reasons: [
+    { title: "Your Emotional Control",
+      text: "Life can get hard, and things don't always go as planned. But I've seen how you manage your emotions and keep yourself grounded even when things get overwhelming. You don't let every inconvenience dictate your reactions. Yay you for learning to navigate your emotions so well!" },
+    { title: "Your Kindness",
+      text: "I adore how you treat people, Kevin. In a world full of high egos, you are truly one of a kind. You remain humble and never make yourself bigger by making others feel smaller. I hope you never lose this beautiful part of yourself." },
+    { title: "Your Curiosity",
+      text: "You may not know everything in this world, but I love how you're always willing to learn. Even when I randomly share some insights, you would always be curious and eager to listen. Keep that curiosity alive!" },
+    { title: "Your Responsibility",
+      text: "As a son, brother, and boyfriend, I've seen how you take responsibility for the people and things you care about. You think before you act, take accountability for your decisions, and don't shy away from owning your mistakes. Thank you for becoming someone people can rely on!" },
+    { title: "How You Live",
+      text: "Life can be hectic and unpredictable, but you remind me that not everything needs to go according to plan. Through you, I've learned to accept things as they are and find peace in what I cannot control. I hope you continue to live life with that mindset." },
+    { title: "Your Growth",
+      text: "I've seen how you've grown since I started my internship. You're now more eager to explore, try new things, and step outside your comfort zone. I'm genuinely excited to see where this new chapter takes you." },
+    { title: "Your Empathy",
+      text: "I admire how you take the time to listen and understand where other people are coming from. You will always try to see things from their perspective and understand how they feel. I love how you make people feel heard and understood." },
+    { title: "Your Comforting Presence",
+      text: "I love how you know how to comfort me when I'm sad, upset, or even mad. You always find a way to make things feel a little lighter, whether through your words, your jokes, or simply being there for me. Thank you for making difficult days feel a little easier. ❤️" },
+    { title: "The Way You Love",
+      text: "I appreciate how you show your love, mostly through the little things you do. The way you make time, consider my feelings, and accommodate me never goes unnoticed. Thank you for making me feel loved in your own ways." },
+    { title: "Your Self-Awareness",
+      text: "I admire how you're willing to reflect on yourself and acknowledge the things you could've done better. You don't have to be right all the time, and I love that you're continuously learning to understand yourself. Keep becoming a better version of yourself, at your own pace." }
+  ],
+  letter: [
+    "Dear Kevin,",
+    "You turn 26 today! I'm wishing you the happiest birthday, even when I'm not physically there to celebrate it with you.",
+    "Turning 26 means new paths, challenges, and obstacles, but I'm sure you'll figure things out along the way. There will be things you have yet to discover, decisions you'll have to make, and lessons you'll learn. But I hope you embrace every bit of it.",
+    "Thank you for being part of my journey, my life, and the person I am today. Having you around has taught me so many things, and I'm grateful for all the ways you've made my life a little better.",
+    "I am praying that you become the person you've always dreamed of being, achieve all the great things you want to accomplish, and find happiness in everything you choose to pursue. I hope you never stop exploring, learning, and growing, but at the same time, remember to appreciate how far you've come.",
+    "Just a reminder, You don't have to have everything figured out at 26, and you don't have to achieve everything all at once. Give yourself room to make mistakes, take breaks, and enjoy life beyond all the things you want to achieve.",
+    "I'm so proud of the person you are today, and I hope you are, too. Whatever this new chapter brings, I hope you know that I'll always be rooting for you and cheering you on.",
+    "Here's to 26, to more adventures, new experiences, and many more memories together.",
+    "Happy birthday, cayang. I love you!"
+  ],
+  signoff: ""
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = id => document.getElementById(id);
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ease = {
+  linear: t => t,
+  out: t => 1 - Math.pow(1 - t, 3),
+  inOut: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  ball: t => 1 - Math.pow(1 - t, 1.7)
+};
+function tween(ms, fn, e = ease.inOut) {
+  return new Promise(res => {
+    const s = performance.now();
+    const step = n => {
+      const p = clamp((n - s) / ms, 0, 1);
+      fn(e(p), p);
+      p < 1 ? requestAnimationFrame(step) : res();
+    };
+    requestAnimationFrame(step);
+  });
+}
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5L2.6 9.4l6.55-.85z"/></svg>';
+const HEART = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C10 22 2 17 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 7-8 12-14 18z"/></svg>';
+
+function sunSVG(attrs = '') {
+  let rays = '';
+  for (let i = 0; i < 32; i++) {
+    const a = i * 11.25;
+    rays += i % 2 === 0
+      ? `<path d="M-5.5 -50L0 -94L5.5 -50Z" transform="rotate(${a})"/>`
+      : `<path d="M0 -50q7 -9 0 -17q-7 -9 0 -17q6 -7 0 -12" transform="rotate(${a})" fill="none" stroke="#F6B40E" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  return `<svg ${attrs} viewBox="-100 -100 200 200" aria-hidden="true"><g fill="#F6B40E">${rays}</g>
+    <circle r="48" fill="#F6B40E" stroke="#C98A00" stroke-width="2.5"/>
+    <path d="M-22 -8q6 -6 12 0M10 -8q6 -6 12 0" fill="none" stroke="#8A5A00" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M0 -3q-4 9 0 11" fill="none" stroke="#8A5A00" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-15 16q15 13 30 0" fill="none" stroke="#8A5A00" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="-26" cy="9" r="6" fill="#FF8FA3" opacity=".55"/><circle cx="26" cy="9" r="6" fill="#FF8FA3" opacity=".55"/></svg>`;
+}
+
+function placeholder(i) {
+  const tints = [['#A9CCEE', '#75AADB'], ['#FFE6A8', '#F6B40E'], ['#CFE3F6', '#2F6FB3'], ['#FFD3DC', '#FF6F8E']];
+  const [a, b] = tints[i % 4];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 375"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="375" fill="url(#g)"/><g fill="#fff" fill-opacity=".85"><circle cx="118" cy="160" r="34"/><circle cx="186" cy="170" r="30"/><path d="M58 310c4-62 34-98 60-98s56 36 60 98z"/><path d="M130 320c4-56 30-88 54-88s50 32 54 88z"/></g><path d="M150 100c-6-9-20-6-20 5 0 9 20 21 20 21s20-12 20-21c0-11-14-14-20-5z" fill="#FF6F8E"/><text x="150" y="356" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="#0D1E3E" fill-opacity=".55">PHOTO ${i + 1}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const photos = CARD.photos.map((p, i) => ({ src: p.src || placeholder(i), cap: p.caption || `Memory ${i + 1}`, pos: p.pos || '50% 50%' }));
+
+/* ---------- sound (all synthesised, nothing to download) ---------- */
+const SFX = {
+  ctx: null, out: null, noise: null, muted: false, singing: false,
+  init() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { this.ctx = new AC(); } catch (e) { return; }
+    this.out = this.ctx.createGain();
+    this.out.gain.value = this.muted ? 0 : .9;
+    this.out.connect(this.ctx.destination);
+    const len = this.ctx.sampleRate * 2, buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    this.noise = buf;
+  },
+  ok() { return !!this.ctx && !this.muted; },
+  setMuted(m) { this.muted = m; if (this.out) this.out.gain.setTargetAtTime(m ? 0 : .9, this.ctx.currentTime, .05); },
+  env(g, t, a, peak, hold, rel) {
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + a);
+    g.gain.setValueAtTime(peak, t + a + hold);
+    g.gain.exponentialRampToValueAtTime(.0001, t + a + hold + rel);
+  },
+  noiseSrc(t, dur) {
+    const s = this.ctx.createBufferSource();
+    s.buffer = this.noise; s.loop = true;
+    s.start(t, Math.random()); s.stop(t + dur);
+    return s;
+  },
+  whistle() {
+    if (!this.ok()) return;
+    const c = this.ctx, t = c.currentTime;
+    [[0, .14], [.22, .62]].forEach(([s, d]) => {
+      const o = c.createOscillator(), l = c.createOscillator(), lg = c.createGain(), g = c.createGain();
+      o.frequency.value = 2750; l.frequency.value = 34; lg.gain.value = 170;
+      l.connect(lg); lg.connect(o.frequency);
+      this.env(g, t + s, .015, .14, d - .06, .04);
+      o.connect(g); g.connect(this.out);
+      o.start(t + s); l.start(t + s); o.stop(t + s + d + .05); l.stop(t + s + d + .05);
+    });
+  },
+  kick() {
+    if (!this.ok()) return;
+    const c = this.ctx, t = c.currentTime;
+    const o = c.createOscillator(), g = c.createGain();
+    o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(45, t + .14);
+    this.env(g, t, .004, .75, .02, .16);
+    o.connect(g); g.connect(this.out); o.start(t); o.stop(t + .3);
+    const n = this.noiseSrc(t, .08), f = c.createBiquadFilter(), ng = c.createGain();
+    f.type = 'highpass'; f.frequency.value = 1800;
+    this.env(ng, t, .002, .3, 0, .05);
+    n.connect(f); f.connect(ng); ng.connect(this.out);
+  },
+  crowd(dur = 2.8, vol = .32) {
+    if (!this.ok()) return;
+    const c = this.ctx, t = c.currentTime;
+    const n = this.noiseSrc(t, dur + .1);
+    const f1 = c.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 760; f1.Q.value = .55;
+    const f2 = c.createBiquadFilter(); f2.type = 'peaking'; f2.frequency.value = 2300; f2.gain.value = 7;
+    const g = c.createGain();
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .3);
+    g.gain.setValueAtTime(vol, t + dur * .45);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    const lfo = c.createOscillator(), lg = c.createGain();
+    lfo.frequency.value = 5.5; lg.gain.value = vol * .22;
+    lfo.connect(lg); lg.connect(g.gain); lfo.start(t); lfo.stop(t + dur);
+    n.connect(f1); f1.connect(f2); f2.connect(g); g.connect(this.out);
+  },
+  groan() {
+    if (!this.ok()) return;
+    const c = this.ctx, t = c.currentTime;
+    const n = this.noiseSrc(t, 1.4), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = 'lowpass'; f.frequency.setValueAtTime(1300, t); f.frequency.exponentialRampToValueAtTime(260, t + 1.2);
+    this.env(g, t, .08, .26, .25, .9);
+    n.connect(f); f.connect(g); g.connect(this.out);
+  },
+  puff() {
+    if (!this.ok()) return;
+    const c = this.ctx, t = c.currentTime;
+    const n = this.noiseSrc(t, .4), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = .4;
+    this.env(g, t, .02, .32, .05, .25);
+    n.connect(f); f.connect(g); g.connect(this.out);
+  },
+  pop() {
+    if (!this.ok()) return;
+    const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(540, t); o.frequency.exponentialRampToValueAtTime(1100, t + .07);
+    this.env(g, t, .005, .2, .01, .09);
+    o.connect(g); g.connect(this.out); o.start(t); o.stop(t + .14);
+  },
+  rip() {
+    if (!this.ok()) return;
+    const c = this.ctx, t = c.currentTime;
+    const n = this.noiseSrc(t, .45), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = .8;
+    g.gain.setValueAtTime(.0001, t);
+    for (let i = 0; i < 9; i++) { g.gain.linearRampToValueAtTime(.32, t + i * .04 + .01); g.gain.linearRampToValueAtTime(.05, t + i * .04 + .035); }
+    g.gain.linearRampToValueAtTime(.0001, t + .42);
+    n.connect(f); f.connect(g); g.connect(this.out);
+  },
+  melody() {
+    if (!this.ok() || this.singing) return 0;
+    const c = this.ctx;
+    const N = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, C3: 130.81, G2: 98, F3: 174.61 };
+    const song = [['G4', .75], ['G4', .25], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2], ['G4', .75], ['G4', .25], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2], ['G4', .75], ['G4', .25], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2], ['F5', .75], ['F5', .25], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 3]];
+    const bass = [[1, 'C3', 3], [4, 'G2', 3], [7, 'G2', 3], [10, 'C3', 3], [13, 'C3', 3], [16, 'F3', 3], [19, 'C3', 1.5], [20.5, 'G2', 1.5], [22, 'C3', 3]];
+    const beat = .42, t0 = c.currentTime + .08;
+    const note = (f, t, d, vol, type) => {
+      const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
+      o.type = type; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2; g2.gain.value = .25;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + .015);
+      g.gain.exponentialRampToValueAtTime(vol * .45, t + Math.min(.25, d * .5));
+      g.gain.exponentialRampToValueAtTime(.0001, t + d + .25);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(this.out);
+      o.start(t); o2.start(t); o.stop(t + d + .3); o2.stop(t + d + .3);
+    };
+    let t = t0;
+    for (const [n, d] of song) { note(N[n], t, d * beat * .95, .22, 'triangle'); t += d * beat; }
+    for (const [b, n, d] of bass) note(N[n], t0 + b * beat, d * beat, .12, 'sine');
+    const ms = (t - t0) * 1000 + 400;
+    this.singing = true;
+    setTimeout(() => { this.singing = false; }, ms);
+    return ms;
+  }
+};
+
+/* ---------- confetti, fireworks, hearts ---------- */
+const FX = (() => {
+  const cv = el('fx'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLS = ['#75AADB', '#FFFFFF', '#F6B40E', '#A9CCEE', '#FF6F8E'];
+  let W = 0, H = 0, parts = [], raf = 0;
+  function size() {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    cx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener('resize', size); size();
+  const add = p => { parts.push(p); if (!raf) raf = requestAnimationFrame(tick); };
+  const cut = n => reduce ? Math.ceil(n / 4) : n;
+  function confettiPiece(x, y, vx, vy, g, dec) {
+    add({ k: 'c', x, y, vx, vy, g, dr: .97, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .3, w: 5 + Math.random() * 5, h: 8 + Math.random() * 7, c: COLS[Math.floor(Math.random() * COLS.length)], life: 1, dec });
+  }
+  function burst(x, y, n = 80, power = 1) {
+    for (let i = 0; i < cut(n); i++) {
+      const a = Math.random() * Math.PI * 2, s = (2 + Math.random() * 7) * power;
+      confettiPiece(x, y, Math.cos(a) * s, Math.sin(a) * s - 4 * power, .22, .007 + Math.random() * .008);
+    }
+  }
+  function rain(n = 150) {
+    for (let i = 0; i < cut(n); i++) confettiPiece(Math.random() * W, -20 - Math.random() * H * .6, (Math.random() - .5) * 2, 2 + Math.random() * 3, .04, .0025 + Math.random() * .003);
+  }
+  function firework(x, y) {
+    const c = COLS[Math.floor(Math.random() * 3)];
+    const n = cut(56);
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2, s = 2.5 + Math.random() * 3.5;
+      add({ k: 'f', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: .05, dr: .975, r: 2 + Math.random() * 1.4, c, life: 1, dec: .011 + Math.random() * .01 });
+    }
+  }
+  function hearts(x, y, n = 18) {
+    for (let i = 0; i < cut(n); i++) add({ k: 'h', x: x + (Math.random() - .5) * 60, y, vx: (Math.random() - .5) * 3, vy: -3 - Math.random() * 4, g: .05, dr: .985, s: 10 + Math.random() * 12, c: i % 3 ? '#FF6F8E' : '#F6B40E', life: 1, dec: .008 + Math.random() * .006 });
+  }
+  function heart(x, y, s) {
+    cx.beginPath();
+    cx.moveTo(x, y + s * .3);
+    cx.bezierCurveTo(x, y, x - s * .5, y, x - s * .5, y + s * .3);
+    cx.bezierCurveTo(x - s * .5, y + s * .6, x, y + s * .8, x, y + s);
+    cx.bezierCurveTo(x, y + s * .8, x + s * .5, y + s * .6, x + s * .5, y + s * .3);
+    cx.bezierCurveTo(x + s * .5, y, x, y, x, y + s * .3);
+    cx.fill();
+  }
+  function tick() {
+    cx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vx *= p.dr; p.vy = p.vy * p.dr + p.g; p.x += p.vx; p.y += p.vy; p.life -= p.dec;
+      if (p.life <= 0 || p.y > H + 40) { parts.splice(i, 1); continue; }
+      cx.globalAlpha = clamp(p.life * 1.6, 0, 1);
+      cx.fillStyle = p.c;
+      if (p.k === 'c') {
+        p.rot += p.vr;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.scale(1, Math.cos(p.rot * 2));
+        cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+      } else if (p.k === 'f') {
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+      } else heart(p.x, p.y, p.s);
+    }
+    cx.globalAlpha = 1;
+    raf = parts.length ? requestAnimationFrame(tick) : 0;
+  }
+  return { burst, rain, firework, hearts };
+})();
+
+/* ---------- fill in the personal bits ---------- */
+function fillText() {
+  const map = { his: CARD.his, her: CARD.her, number: CARD.number, matchDate: CARD.matchDate, ticketDate: CARD.ticketDate, year: CARD.year };
+  $$('[data-f]').forEach(n => { const v = map[n.dataset.f]; if (v !== undefined) n.textContent = v; });
+  $$('[data-sun]').forEach(n => { n.innerHTML = sunSVG(); });
+  $$('[data-stars]').forEach(n => { n.innerHTML = STAR.repeat(3); });
+  el('hudStars').innerHTML = STAR.repeat(3);
+  const name = String(CARD.jersey).toUpperCase(), jn = el('jName');
+  jn.textContent = name;
+  jn.setAttribute('font-size', name.length <= 6 ? 32 : Math.max(17, Math.round(32 * 6 / name.length)));
+  if (name.length > 9) { jn.setAttribute('textLength', 190); jn.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+  el('jNum').textContent = CARD.number;
+  el('jNum').setAttribute('font-size', String(CARD.number).length > 2 ? 96 : 132);
+  el('jerseyCap').textContent = CARD.number == 10 ? 'Your shirt, number 10. Tonight the stadium is yours.' : `Your shirt, number ${CARD.number}. Tonight the stadium is yours.`;
+  // barcode
+  let bars = '', x = 0, seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  while (x < 300) { const w = 1 + Math.floor(rnd() * 4); if (rnd() > .35) bars += `<rect x="${x}" width="${w}" height="42" fill="#0D1E3E"/>`; x += w + 1 + Math.floor(rnd() * 2); }
+  el('barcode').innerHTML = bars;
+  const pp = CARD.profilePhoto || {};
+  el('profileImg').src = pp.src || placeholder(0);
+  el('profileImg').style.objectPosition = pp.pos || '50% 30%';
+  el('profileImg').alt = CARD.his;
+}
+
+/* =====================================================================
+   THE PENALTY
+   ===================================================================== */
+const pitch = el('pitch'), game = el('game'), intro = el('intro'), card = el('card');
+const messi = el('messi'), legL = el('mLegL'), legR = el('mLegR'), armL = el('mArmL'), armR = el('mArmR');
+const keeper = el('keeper'), kArmL = el('kArmL'), kArmR = el('kArmR'), kShadow = el('kShadow');
+const ball = el('ball'), ballSpin = el('ballSpin'), ballShadow = el('ballShadow');
+const reticle = el('reticle'), netG = el('net'), ledG = el('ledG'), ledText = el('ledText'), crowd = el('crowdLower');
+const hint = el('hint'), co = el('callout'), skipBtn = el('skipBtn'), winPanel = el('winPanel');
+const SVGNS = 'http://www.w3.org/2000/svg';
+
+const G = { state: 'off', goals: 0, shots: 0, streak: 0, rPhase: 0, kPhase: .6, rx: 200, ry: 250 };
+const START = { x: 268, y: 655, s: .8 }, KICK = { x: 228, y: 594, s: .75 };
+const M = { ...START };
+const K = { x: 200, y: 264, a: 0, arm: 62 };
+const B = { x: 200, y: 559, s: 1, r: 0, o: 1, sx: 200, sy: 575 };
+const LED_MSG = 'GO ARGENTINA  ★  STADIUM OF LOVE  ★  ';
+let ledX = 0, ledW = 300, ledMsg = LED_MSG;
+
+function buildPitch() {
+  // mowing stripes in perspective (horizon at y 229)
+  const ds = [30, 22, 18, 14, 12, 10, 8, 6.5, 5, 4, 3.2, 2.5, 2, 1.6, 1.3, 1.05, .85];
+  let m = '';
+  for (let i = 0; i < ds.length - 1; i++) {
+    if (i % 2) continue;
+    const y1 = 229 + 992.7 / ds[i], y2 = 229 + 992.7 / ds[i + 1];
+    m += `<rect x="-1000" y="${y1.toFixed(1)}" width="2400" height="${(y2 - y1).toFixed(1)}"/>`;
+  }
+  el('mow').innerHTML = m;
+  // camera flashes in the crowd
+  let f = '';
+  for (let i = 0; i < 18; i++) f += `<circle class="flash" cx="${(-300 + Math.random() * 1000).toFixed(0)}" cy="${(70 + Math.random() * 150).toFixed(0)}" r="${(1.6 + Math.random() * 1.6).toFixed(1)}" fill="#fff" style="animation-delay:${(Math.random() * 5).toFixed(2)}s;animation-duration:${(3.5 + Math.random() * 4).toFixed(2)}s"/>`;
+  el('flashes').innerHTML = f;
+  // flags
+  const flagAt = [[-170, 96], [22, 118], [118, 86], [292, 108], [378, 90], [560, 104]];
+  el('flags').innerHTML = flagAt.map(([x, y]) => `<g class="flag" transform="translate(${x} ${y})"><path d="M0 0V44" stroke="#C9D6E6" stroke-width="1.6"/><g class="flag-cloth"><rect width="32" height="7" fill="#75AADB"/><rect y="7" width="32" height="6" fill="#fff"/><rect y="13" width="32" height="7" fill="#75AADB"/><circle cx="16" cy="10" r="2.3" fill="#F6B40E"/></g></g>`).join('');
+}
+
+function setLed(msg) {
+  ledMsg = msg;
+  const one = msg.replace(/ /g, ' ');
+  ledText.textContent = one;
+  let w = 0;
+  try { w = ledText.getComputedTextLength(); } catch (e) {}
+  ledW = w > 20 ? w : one.length * 9.6;
+  ledText.textContent = one.repeat(Math.ceil(2700 / ledW) + 1);
+}
+
+function limb(node, px, py, a = 0, sy = 1) {
+  node.setAttribute('transform', `translate(${px} ${py}) rotate(${a}) scale(1 ${sy}) translate(${-px} ${-py})`);
+}
+function drawMessi(bob = 0) { messi.setAttribute('transform', `translate(${M.x.toFixed(2)} ${(M.y + bob).toFixed(2)}) scale(${M.s.toFixed(3)})`); }
+function pose(lL = 0, lR = 0, aL = 0, aR = 0, sL = 1) {
+  limb(legL, -11, -60, lL, sL); limb(legR, 11, -60, lR);
+  limb(armL, -26, -142, aL); limb(armR, 26, -142, aR);
+}
+function drawKeeper() {
+  keeper.setAttribute('transform', `translate(${K.x.toFixed(2)} ${K.y.toFixed(2)}) rotate(${K.a.toFixed(2)}) scale(.85)`);
+  limb(kArmL, -14, -14, -K.arm); limb(kArmR, 14, -14, K.arm);
+  kShadow.setAttribute('cx', K.x.toFixed(1));
+}
+function drawBall() {
+  ball.setAttribute('transform', `translate(${B.x.toFixed(2)} ${B.y.toFixed(2)}) scale(${B.s.toFixed(3)})`);
+  ballSpin.setAttribute('transform', `rotate(${B.r.toFixed(1)})`);
+  ball.style.opacity = B.o;
+  ballShadow.setAttribute('cx', B.sx.toFixed(1)); ballShadow.setAttribute('cy', B.sy.toFixed(1));
+  ballShadow.setAttribute('rx', (15 * B.s).toFixed(2)); ballShadow.setAttribute('ry', (4 * B.s).toFixed(2));
+  ballShadow.style.opacity = B.o * .9;
+}
+function face(m) { keeper.classList.remove('happy', 'sad'); if (m) keeper.classList.add(m); }
+function toScreen(x, y) { const m = pitch.getScreenCTM(); return m ? { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f } : { x: innerWidth / 2, y: innerHeight / 3 }; }
+function callout(big, small, kind) {
+  co.className = 'callout'; void co.offsetWidth;
+  co.querySelector('b').textContent = big;
+  co.querySelector('span').textContent = small;
+  co.classList.add('show', kind);
+}
+function setStars(n) { $$('#hudStars svg').forEach((s, i) => s.classList.toggle('on', i < n)); el('goalCount').textContent = n; }
+
+function resetActors() {
+  Object.assign(M, START); pose(); drawMessi();
+  Object.assign(K, { x: 200 + 48 * Math.sin(G.kPhase * 1.3), y: 264, a: 0, arm: 62 }); drawKeeper(); face(null);
+  Object.assign(B, { x: 200, y: 559, s: 1, r: 0, o: 1, sx: 200, sy: 575 }); drawBall();
+  netG.removeAttribute('transform');
+}
+
+async function startGame() {
+  document.body.classList.add('locked', 'in-game');
+  card.hidden = true; game.hidden = false; winPanel.hidden = true; skipBtn.hidden = true;
+  game.classList.remove('leaving');
+  Object.assign(G, { goals: 0, shots: 0, streak: 0, state: 'ready' });
+  setStars(0); setLed(LED_MSG); resetActors();
+  reticle.classList.remove('locked'); hint.classList.remove('dim');
+  await wait(350);
+  SFX.whistle();
+  callout('Penalty!', 'Score 3 goals to unlock your birthday card', 'intro');
+  await wait(1400);
+  if (G.state === 'ready') G.state = 'aim';
+}
+
+function missTarget(dx, reach, ty) {
+  const dir = Math.sign(dx) || 1;
+  if (Math.random() < .3) return { x: K.x - dir * (40 + Math.random() * 30), y: 248 + Math.random() * 32 };
+  const r = Math.max(0, Math.min(Math.abs(dx) - 36, reach));
+  return { x: K.x + dir * r, y: clamp(ty + 8, 222, 292) };
+}
+
+function keeperDive(t) {
+  const L = 45, x0 = K.x, y0 = K.y, dx = t.x - x0, dy = t.y - y0;
+  let a = clamp(Math.atan2(dx, -dy), -1.75, 1.75);
+  const cxT = t.x - L * Math.sin(a), cyT = Math.min(t.y + L * Math.cos(a), 285), aDeg = a * 180 / Math.PI;
+  return (async () => {
+    await wait(90);
+    await tween(360, (e, p) => {
+      K.x = lerp(x0, cxT, e); K.y = lerp(y0, cyT, e) - Math.sin(p * Math.PI) * 10;
+      K.a = lerp(0, aDeg, e); K.arm = lerp(62, 0, Math.min(1, e * 1.4));
+      drawKeeper();
+    }, ease.out);
+  })();
+}
+
+function flyBall(tx, ty) {
+  const x0 = 200, y0 = 559, c1x = (x0 + tx) / 2 + (tx - x0) * .2, c1y = (y0 + ty) / 2 - 46, spin = (tx >= 200 ? 1 : -1) * 640;
+  return tween(520, u => {
+    const iu = 1 - u;
+    B.x = iu * iu * x0 + 2 * iu * u * c1x + u * u * tx;
+    B.y = iu * iu * y0 + 2 * iu * u * c1y + u * u * ty;
+    B.s = lerp(1, .44, u); B.r = spin * u;
+    B.sx = lerp(200, tx, u); B.sy = lerp(575, 299, u);
+    drawBall();
+  }, ease.ball);
+}
+
+function netShake(x, y) {
+  tween(700, (e, p) => {
+    const k = Math.sin(p * Math.PI * 5) * (1 - p) * .06;
+    netG.setAttribute('transform', `translate(${x} ${y}) scale(${1 + k} ${1 + k * .6}) translate(${-x} ${-y})`);
+  }, ease.linear).then(() => netG.removeAttribute('transform'));
+}
+
+const GOAL_LINES = ['What a strike!', 'Right into the corner!', 'Three stars. Champion!'];
+const SAVE_LINES = ['So close! Try the other side.', 'He guessed right. Wait for the gap.', 'Shoot when the target is far from him.', 'Almost! Go again.'];
+
+async function shoot() {
+  if (G.state !== 'aim') return;
+  G.state = 'shooting'; G.shots++;
+  SFX.init();
+  const tx = G.rx, ty = G.ry;
+  hint.classList.add('dim'); reticle.classList.add('locked');
+  // run-up
+  await tween(440, (e, p) => {
+    M.x = lerp(START.x, KICK.x, e); M.y = lerp(START.y, KICK.y, e); M.s = lerp(START.s, KICK.s, e);
+    if (p < .68) { const sw = Math.sin(p * Math.PI * 3.2) * 22; pose(sw, -sw, -sw * .7, sw * .7); }
+    else { const q = (p - .68) / .32; pose(lerp(0, -28, q), 0, lerp(0, 32, q), lerp(0, -38, q), lerp(1, .8, q)); }
+    drawMessi(-Math.abs(Math.sin(p * Math.PI * 3)) * 7);
+  }, ease.linear);
+  // strike with the left foot
+  SFX.kick();
+  tween(140, e => pose(lerp(-28, 34, e), 0, 32, -38, lerp(.8, .7, e)), ease.out);
+  const dx = tx - K.x;
+  let reach = Math.max(0, 72 + G.goals * 6 - G.streak * 20);
+  if (ty < 224) reach -= 10;
+  const saved = Math.abs(dx) <= reach;
+  keeperDive(saved ? { x: tx, y: ty } : missTarget(dx, reach, ty));
+  await flyBall(tx, ty);
+
+  if (!saved) {
+    G.goals++; G.streak = 0;
+    face('sad'); netShake(tx, ty);
+    const yIn = Math.min(ty + 6, 288);
+    tween(360, e => { B.s = lerp(.44, .38, e); B.y = lerp(ty, yIn, e); drawBall(); })
+      .then(() => tween(420, e => { B.y = lerp(yIn, 288, e); drawBall(); }, ease.out));
+    SFX.crowd(2.6, .34);
+    crowd.classList.add('jump'); setTimeout(() => crowd.classList.remove('jump'), 1800);
+    setStars(G.goals);
+    const sp = toScreen(tx, ty); FX.burst(sp.x, sp.y, 70, .9);
+    callout(G.goals >= 3 ? 'GOOOOOAL!' : 'GOOOAL!', GOAL_LINES[Math.min(G.goals, 3) - 1], 'goal');
+    if (G.goals >= 3) { await wait(1100); return win(); }
+    await wait(1700);
+  } else {
+    G.streak++;
+    face('happy'); SFX.groan();
+    const dir = tx >= K.x ? 1 : -1;
+    tween(560, e => { B.x = lerp(tx, tx + dir * 80, e); B.y = lerp(ty, ty + 70, e) - Math.sin(e * Math.PI) * 30; B.s = lerp(.44, .5, e); B.r += 8; B.o = 1 - e * e; B.sx = B.x; B.sy = lerp(299, 330, e); drawBall(); }, ease.out);
+    callout('Saved!', SAVE_LINES[(G.shots - G.goals - 1) % SAVE_LINES.length], 'save');
+    await wait(1800);
+  }
+  if (G.state === 'shooting') resetShot();
+}
+
+async function resetShot() {
+  face(null);
+  if (G.shots >= 6 && G.goals < 3) skipBtn.hidden = false;
+  const k0 = { ...K }, px = 200 + 48 * Math.sin(G.kPhase * 1.3);
+  await Promise.all([
+    tween(480, e => { K.x = lerp(k0.x, px, e); K.y = lerp(k0.y, 264, e); K.a = lerp(k0.a, 0, e); K.arm = lerp(k0.arm, 62, e); drawKeeper(); }),
+    tween(480, e => { M.x = lerp(KICK.x, START.x, e); M.y = lerp(KICK.y, START.y, e); M.s = lerp(KICK.s, START.s, e); pose(lerp(34, 0, e), 0, lerp(32, 0, e), lerp(-38, 0, e), lerp(.7, 1, e)); drawMessi(); })
+  ]);
+  if (G.state !== 'shooting') return;
+  Object.assign(B, { x: 200, y: 559, s: 1, r: 0, o: 0, sx: 200, sy: 575 }); drawBall();
+  await tween(250, e => { B.o = e; drawBall(); });
+  reticle.classList.remove('locked'); hint.classList.remove('dim');
+  G.state = 'aim';
+}
+
+async function win() {
+  G.state = 'win';
+  setLed(`HAPPY BIRTHDAY ${String(CARD.his).toUpperCase()}  ★  I LOVE YOU  ★  `);
+  SFX.crowd(4.5, .4);
+  crowd.classList.add('jump');
+  for (let i = 0; i < 7; i++) setTimeout(() => FX.firework(innerWidth * (.12 + Math.random() * .76), innerHeight * (.1 + Math.random() * .3)), i * 360);
+  // the famous celebration: both arms to the sky
+  await tween(2300, (e, p) => {
+    const up = Math.abs(Math.sin(p * Math.PI * 4)) * 16, q = Math.min(1, p * 4);
+    M.x = lerp(KICK.x, 214, Math.min(1, p * 3));
+    pose(0, 0, lerp(32, 160, q), lerp(-38, -160, q), 1);
+    drawMessi(-up);
+  }, ease.linear);
+  crowd.classList.remove('jump');
+  if (G.state !== 'win') return;
+  winPanel.hidden = false;
+  FX.rain(120);
+  SFX.melody();
+  el('openCardBtn').focus({ preventScroll: true });
+}
+
+function openCard() {
+  G.state = 'off';
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  card.hidden = false;
+  document.body.classList.remove('locked', 'in-game');
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+  game.classList.add('leaving');
+  setTimeout(() => { game.hidden = true; game.classList.remove('leaving'); }, 650);
+  setTimeout(() => FX.rain(170), 250);
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!game.hidden) {
+    ledX -= dt * 42; if (ledX <= -ledW) ledX += ledW;
+    ledG.setAttribute('transform', `translate(${ledX.toFixed(1)} 0)`);
+    if (G.state === 'aim') {
+      G.rPhase += dt; G.kPhase += dt;
+      const sp = 1 + G.goals * .15;
+      G.rx = 200 + 124 * Math.sin(G.rPhase * 1.8 * sp);
+      G.ry = 250 + 34 * Math.sin(G.rPhase * 2.7 * sp + 1.3);
+      reticle.setAttribute('transform', `translate(${G.rx.toFixed(1)} ${G.ry.toFixed(1)})`);
+      K.x = 200 + 48 * Math.sin(G.kPhase * 1.3); drawKeeper();
+    }
+    if (G.state === 'aim' || G.state === 'ready') drawMessi(Math.sin(now / 320) * 1.4);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* =====================================================================
+   THE CARD
+   ===================================================================== */
+function buildCake() {
+  let s = '';
+  for (let x = 40; x < 280; x += 40) s += `<rect x="${x + 20}" y="186" width="20" height="96"/>`;
+  el('tierStripes').innerHTML = s;
+  const drip = (x1, x2, yTop, h, amp) => {
+    const n = Math.round((x2 - x1) / 22), w = (x2 - x1) / n;
+    let d = `M${x1} ${yTop}H${x2}V${yTop + h}`;
+    for (let i = n - 1; i >= 0; i--) {
+      const xa = x1 + (i + 1) * w, xm = xa - w / 2, xb = xa - w, dd = h + (i % 2 ? amp : amp * .45);
+      d += `Q${xa - w * .1} ${yTop + dd} ${xm} ${yTop + dd}Q${xb + w * .1} ${yTop + dd} ${xb} ${yTop + h}`;
+    }
+    return d + 'Z';
+  };
+  el('dripB').setAttribute('d', drip(40, 280, 186, 14, 16));
+  el('dripT').setAttribute('d', drip(78, 242, 118, 12, 14));
+  el('cakeSun').innerHTML = sunSVG('x="134" y="214" width="52" height="52"');
+  el('cakeBalls').innerHTML = [[124, 166], [160, 160], [196, 166]].map(([x, y]) => `<path transform="translate(${x - 11} ${y - 11}) scale(.92)" d="M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5L2.6 9.4l6.55-.85z" fill="#F6B40E" stroke="#C98A00" stroke-width="1"/>`).join('');
+  const digits = String(CARD.number).split(''), gap = 46, x0 = 160 - (digits.length - 1) * gap / 2;
+  const g = el('candles');
+  g.innerHTML = digits.map((d, i) => `<g class="candle" tabindex="0" role="button" aria-label="Blow out the ${d} candle" transform="translate(${x0 + i * gap} 130)">
+      <rect x="-24" y="-100" width="48" height="104" fill="#000" fill-opacity="0"/>
+      <circle class="glow" cx="0" cy="-64" r="24" fill="url(#glowG)"/>
+      <text class="jtxt" x="0" y="0" text-anchor="middle" font-size="62" fill="url(#candleP)" stroke="#2F6FB3" stroke-width="2.2" paint-order="stroke">${d}</text>
+      <circle class="wick-ring" cx="0" cy="-60" r="15" fill="none" stroke="none"/>
+      <path d="M0 -44V-50" stroke="#3A2A1A" stroke-width="1.6" stroke-linecap="round"/>
+      <g transform="translate(0 -49)"><g class="flame"><path d="M0 0C-7 -5 -7 -15 0 -24C7 -15 7 -5 0 0Z" fill="url(#flameG)"/><path d="M0 -2C-3 -5 -3 -10 0 -14C3 -10 3 -5 0 -2Z" fill="#fff" opacity=".85"/></g></g>
+      <g transform="translate(0 -54)"><circle class="smoke" r="4" fill="#CFD8E6"/><circle class="smoke s2" cx="3" cy="-6" r="3" fill="#CFD8E6"/></g>
+    </g>`).join('');
+  const candles = $$('.candle', g), status = el('wishStatus'), relight = el('relightBtn');
+  const blow = c => {
+    if (c.classList.contains('out')) return;
+    SFX.init(); SFX.puff();
+    c.classList.add('out'); c.setAttribute('aria-label', 'Candle blown out');
+    const left = candles.filter(k => !k.classList.contains('out')).length;
+    if (left) { status.textContent = `${left} more to go`; return; }
+    status.textContent = 'Wish received. I hope I am in it.';
+    relight.hidden = false;
+    setTimeout(() => { SFX.crowd(2, .22); FX.rain(110); const r = el('cake').getBoundingClientRect(); FX.hearts(r.left + r.width / 2, r.top + r.height * .3, 20); }, 300);
+  };
+  candles.forEach(c => {
+    c.addEventListener('click', () => blow(c));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); blow(c); } });
+  });
+  relight.addEventListener('click', () => {
+    candles.forEach((c, i) => { c.classList.remove('out'); c.setAttribute('aria-label', `Blow out the ${digits[i]} candle`); });
+    status.textContent = ''; relight.hidden = true;
+  });
+}
+
+function buildAlbum() {
+  const grid = el('albumGrid');
+  grid.innerHTML = '';
+  photos.forEach((p, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.style.setProperty('--r', (((i * 37) % 7) - 3) * .9 + 'deg');
+    slot.innerHTML = `<span class="slot-ph"><span class="slot-num">${i + 1}</span><span class="slot-cap"></span></span>
+      <button class="sticker${i === 0 ? ' holo' : ''}" type="button" tabindex="-1">
+        <span class="st-photo"><img alt="" loading="lazy" decoding="async"></span>
+        <span class="st-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="st-cap"></span>
+      </button>`;
+    slot.querySelector('.slot-cap').textContent = p.cap;
+    slot.querySelector('.st-cap').append(p.cap);
+    const img = slot.querySelector('img'); img.src = p.src; img.alt = p.cap; img.style.objectPosition = p.pos;
+    const b = slot.querySelector('.sticker');
+    b.setAttribute('aria-label', `Open photo ${i + 1}: ${p.cap}`);
+    b.addEventListener('click', () => openLightbox(i));
+    grid.appendChild(slot);
+  });
+  el('albumCount').textContent = `0 / ${photos.length}`;
+  el('packCount').textContent = photos.length;
+  const pack = el('pack');
+  pack.addEventListener('click', () => {
+    if (pack.classList.contains('open')) return;
+    SFX.init(); SFX.rip();
+    pack.classList.add('open');
+    el('packNote').textContent = 'Sticking them in…';
+    const slots = $$('.slot', grid);
+    slots.forEach((slot, i) => setTimeout(() => {
+      slot.classList.add('stuck');
+      slot.querySelector('.sticker').tabIndex = 0;
+      SFX.pop();
+      const r = slot.getBoundingClientRect();
+      FX.burst(r.left + r.width / 2, r.top + r.height / 2, 14, .5);
+      el('albumCount').textContent = `${i + 1} / ${slots.length}`;
+      if (i === slots.length - 1) {
+        el('packNote').textContent = 'Album complete! Tap a sticker to see it bigger.';
+        setTimeout(() => FX.rain(80), 200);
+      }
+    }, 750 + i * 280));
+  });
+}
+
+let lbI = 0;
+const lb = el('lightbox');
+function renderLb() {
+  el('lbImg').src = photos[lbI].src; el('lbImg').alt = photos[lbI].cap;
+  el('lbCap').textContent = photos[lbI].cap;
+  el('lbCount').textContent = `${lbI + 1} / ${photos.length}`;
+}
+function openLightbox(i) { lbI = i; renderLb(); lb.hidden = false; document.body.classList.add('locked'); el('lbClose').focus(); }
+function closeLb() { lb.hidden = true; document.body.classList.remove('locked'); }
+function stepLb(d) { lbI = (lbI + d + photos.length) % photos.length; renderLb(); }
+
+function buildProfile() {
+  const facts = el('facts');
+  CARD.facts.forEach(([k, v]) => {
+    const d = document.createElement('div');
+    d.innerHTML = '<dt></dt><dd></dd>';
+    d.firstChild.textContent = k; d.lastChild.textContent = v;
+    if (v.length > 30) d.className = 'wide';
+    facts.appendChild(d);
+  });
+  const stats = el('stats');
+  CARD.stats.forEach(([k, v]) => {
+    const r = document.createElement('div');
+    r.className = v > 100 ? 'stat over' : 'stat';
+    r.innerHTML = `<span></span><span class="bar"><i class="${v > 100 ? 'max over' : v >= 100 ? 'max' : ''}" style="--v:${clamp(v, 0, 100)}%"></i></span><b>${v}</b>`;
+    r.firstChild.textContent = k;
+    stats.appendChild(r);
+  });
+  const pc = el('profileCard');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { pc.classList.add('animate'); io.disconnect(); } }), { threshold: .3 });
+    io.observe(pc);
+  }
+}
+
+function buildReasons() {
+  const g = el('reasonGrid');
+  CARD.reasons.slice(0, 10).forEach((r, i) => {
+    const b = document.createElement('button');
+    b.className = 'reason'; b.type = 'button';
+    b.setAttribute('aria-label', `Open thing ${i + 1}: ${r.title}`);
+    b.innerHTML = `<span class="reason-in"><span class="face front"><span class="rn">${i + 1}</span><small><span>Tap to read</span></small></span><span class="face back"><span class="n">${i + 1}</span><span class="rt"></span><small>Read again</small></span></span>`;
+    b.querySelector('.rt').textContent = r.title;
+    b.addEventListener('click', () => openReason(i));
+    g.appendChild(b);
+  });
+}
+const RB = el('reasonBox');
+let rbI = 0;
+function renderReason() {
+  const r = CARD.reasons[rbI], n = Math.min(10, CARD.reasons.length);
+  el('rbNum').textContent = rbI + 1;
+  el('rbOf').textContent = `${rbI + 1} of ${n}`;
+  el('rbTitle').textContent = r.title;
+  el('rbText').textContent = r.text;
+  el('rbPrev').disabled = rbI === 0;
+  el('rbNext').querySelector('span').textContent = rbI === n - 1 ? 'Done' : 'Next';
+  el('rbText').closest('.rb-card').scrollTop = 0;
+  const tile = el('reasonGrid').children[rbI];
+  if (tile) tile.classList.add('flipped');
+}
+function openReason(i) { rbI = i; renderReason(); RB.hidden = false; document.body.classList.add('locked'); SFX.init(); SFX.pop(); el('rbNext').focus({ preventScroll: true }); }
+function stepReason(d) {
+  const n = Math.min(10, CARD.reasons.length);
+  if (rbI + d >= n) return closeReason();
+  if (rbI + d < 0) return;
+  rbI += d; renderReason(); SFX.pop();
+}
+function closeReason() {
+  RB.hidden = true; document.body.classList.remove('locked');
+  const g = el('reasonGrid'), tile = g.children[rbI];
+  if (tile) tile.focus({ preventScroll: true });
+  if (!g.dataset.done && $$('.reason.flipped', g).length === g.children.length) {
+    g.dataset.done = '1';
+    const rc = g.getBoundingClientRect();
+    FX.hearts(rc.left + rc.width / 2, rc.top + rc.height / 2, 30); SFX.crowd(1.8, .2);
+  }
+}
+
+function buildLetter() {
+  const L = el('letter');
+  CARD.letter.forEach(t => { const p = document.createElement('p'); p.textContent = t; L.appendChild(p); });
+  const s = document.createElement('p'); s.className = 'sign';
+  if (CARD.signoff) s.append(CARD.signoff, document.createElement('br'));
+  s.append(CARD.her);
+  L.appendChild(s);
+  const env = el('envelope');
+  env.addEventListener('click', async () => {
+    if (env.classList.contains('open')) return;
+    SFX.init(); SFX.rip();
+    env.classList.add('open');
+    const r = env.getBoundingClientRect();
+    FX.hearts(r.left + r.width / 2, r.top + r.height * .4, 24);
+    await wait(900);
+    env.hidden = true; L.hidden = false;
+  });
+}
+
+function buildFinale() {
+  el('celebrateBtn').addEventListener('click', () => {
+    SFX.init(); SFX.crowd(3, .32);
+    for (let i = 0; i < 6; i++) setTimeout(() => FX.firework(innerWidth * (.15 + Math.random() * .7), innerHeight * (.12 + Math.random() * .35)), i * 320);
+    setTimeout(() => SFX.melody(), 500);
+    FX.rain(120);
+  });
+  el('replayBtn').addEventListener('click', () => { SFX.init(); startGame(); });
+}
+
+/* ---------- sound button ---------- */
+const soundBtn = el('soundBtn');
+const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+function paintSound() { soundBtn.innerHTML = SFX.muted ? ICON_OFF : ICON_ON; soundBtn.setAttribute('aria-label', SFX.muted ? 'Turn sound on' : 'Mute sound'); }
+soundBtn.addEventListener('click', () => { SFX.init(); SFX.setMuted(!SFX.muted); paintSound(); });
+
+/* ---------- wire it all up ---------- */
+fillText(); buildPitch(); buildCake(); buildAlbum(); buildProfile(); buildReasons(); buildLetter(); buildFinale(); paintSound();
+resetActors();
+requestAnimationFrame(frame);
+
+el('tearBtn').addEventListener('click', async () => {
+  SFX.init(); SFX.rip();
+  el('ticket').classList.add('torn');
+  soundBtn.hidden = false;
+  await wait(600);
+  intro.classList.add('leaving');
+  startGame();
+  await wait(650);
+  intro.hidden = true;
+});
+game.addEventListener('pointerdown', e => {
+  if (e.target.closest('button, .win')) return;
+  if (G.state === 'aim') { e.preventDefault(); shoot(); }
+});
+addEventListener('keydown', e => {
+  if (!RB.hidden) {
+    if (e.key === 'Escape') closeReason();
+    if (e.key === 'ArrowRight') stepReason(1);
+    if (e.key === 'ArrowLeft') stepReason(-1);
+    return;
+  }
+  if (!lb.hidden) {
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowRight') stepLb(1);
+    if (e.key === 'ArrowLeft') stepLb(-1);
+    return;
+  }
+  if (!game.hidden && G.state === 'aim' && (e.code === 'Space' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); shoot(); }
+});
+skipBtn.addEventListener('click', openCard);
+el('openCardBtn').addEventListener('click', openCard);
+el('singBtn').addEventListener('click', () => {
+  SFX.init();
+  const ms = SFX.melody();
+  if (!ms) return;
+  const b = el('singBtn'), label = b.querySelector('span');
+  b.disabled = true; label.textContent = 'Playing…';
+  const r = b.getBoundingClientRect(); FX.hearts(r.left + r.width / 2, r.top, 16);
+  setTimeout(() => { b.disabled = false; label.textContent = 'Play your song'; }, ms);
+});
+el('lbClose').addEventListener('click', closeLb);
+el('rbClose').addEventListener('click', closeReason);
+el('rbNext').addEventListener('click', () => stepReason(1));
+el('rbPrev').addEventListener('click', () => stepReason(-1));
+RB.addEventListener('click', e => { if (e.target === RB) closeReason(); });
+el('lbPrev').addEventListener('click', () => stepLb(-1));
+el('lbNext').addEventListener('click', () => stepLb(1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!game.hidden) setLed(ledMsg); });
+</script>
+</body>
+</html>
