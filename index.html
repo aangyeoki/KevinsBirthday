@@ -928,22 +928,53 @@ function placeholder(i) {
 const photos = CARD.photos.map((p, i) => ({ src: p.src || placeholder(i), cap: p.caption || `Memory ${i + 1}`, pos: p.pos || '50% 50%' }));
 
 /* ---------- sound (all synthesised, nothing to download) ---------- */
+function silentWav() {
+  const n = 4000, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  w(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
 const SFX = {
-  ctx: null, out: null, noise: null, muted: false, singing: false,
+  ctx: null, out: null, noise: null, muted: false, singing: false, unlocked: false, keepAlive: null,
+  VOL: 1.6,
   init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    try { this.ctx = new AC(); } catch (e) { return; }
-    this.out = this.ctx.createGain();
-    this.out.gain.value = this.muted ? 0 : .9;
-    this.out.connect(this.ctx.destination);
-    const len = this.ctx.sampleRate * 2, buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    this.noise = buf;
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try { this.ctx = new AC(); } catch (e) { return; }
+      // phone speakers are small: lift the level, and a compressor keeps the loud bits from clipping
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 4;
+      this.out = this.ctx.createGain();
+      this.out.gain.value = this.muted ? 0 : this.VOL;
+      this.out.connect(comp); comp.connect(this.ctx.destination);
+      const len = this.ctx.sampleRate * 2, buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      this.noise = buf;
+    }
+    if (this.ctx.state !== 'running') { try { this.ctx.resume(); } catch (e) {} }
+    if (this.unlocked) return;
+    this.unlocked = true;
+    // iPhone mutes Web Audio when the ring switch is on silent, unless the page is in "playback" mode
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (!navigator.audioSession) {
+      // older iOS: a silent looping <audio> element switches the page to playback mode
+      try {
+        const a = new Audio(silentWav());
+        a.loop = true; a.setAttribute('playsinline', ''); a.volume = 0.01;
+        const p = a.play(); if (p && p.catch) p.catch(() => {});
+        this.keepAlive = a;
+      } catch (e) {}
+    }
+    // a one-sample buffer started inside the tap finishes unlocking the context on iOS
+    try { const s = this.ctx.createBufferSource(); s.buffer = this.ctx.createBuffer(1, 1, 22050); s.connect(this.ctx.destination); s.start(0); } catch (e) {}
   },
   ok() { return !!this.ctx && !this.muted; },
-  setMuted(m) { this.muted = m; if (this.out) this.out.gain.setTargetAtTime(m ? 0 : .9, this.ctx.currentTime, .05); },
+  setMuted(m) { this.muted = m; if (this.out) this.out.gain.setTargetAtTime(m ? 0 : this.VOL, this.ctx.currentTime, .05); },
   env(g, t, a, peak, hold, rel) {
     g.gain.setValueAtTime(.0001, t);
     g.gain.exponentialRampToValueAtTime(peak, t + a);
@@ -977,7 +1008,7 @@ const SFX = {
     o.connect(g); g.connect(this.out); o.start(t); o.stop(t + .3);
     const n = this.noiseSrc(t, .08), f = c.createBiquadFilter(), ng = c.createGain();
     f.type = 'highpass'; f.frequency.value = 1800;
-    this.env(ng, t, .002, .3, 0, .05);
+    this.env(ng, t, .002, .5, 0, .05);
     n.connect(f); f.connect(ng); ng.connect(this.out);
   },
   crowd(dur = 2.8, vol = .32) {
@@ -1624,6 +1655,13 @@ soundBtn.addEventListener('click', () => { SFX.init(); SFX.setMuted(!SFX.muted);
 fillText(); buildPitch(); buildCake(); buildAlbum(); buildProfile(); buildReasons(); buildLetter(); buildFinale(); paintSound();
 resetActors();
 requestAnimationFrame(frame);
+
+// iOS suspends audio when the tab goes to the background; any later tap brings it back
+['touchend', 'click'].forEach(t => document.addEventListener(t, () => { if (SFX.ctx && SFX.ctx.state !== 'running') SFX.init(); }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => {
+  if (!SFX.keepAlive) return;
+  if (document.hidden) SFX.keepAlive.pause(); else { const p = SFX.keepAlive.play(); if (p && p.catch) p.catch(() => {}); }
+});
 
 el('tearBtn').addEventListener('click', async () => {
   SFX.init(); SFX.rip();
